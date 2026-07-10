@@ -138,14 +138,39 @@ done
 
 # ---- new / unreviewed local-eval artifacts (WARN) ---------------------------
 # Anything under */experiments|fixtures|repro/ that is not a .gitkeep or README
-# wants a second look (per DISCLOSURE.md - these dirs hold exploit-adjacent work).
+# wants a second look (per DISCLOSURE.md - these dirs hold exploit-adjacent work),
+# UNLESS it is enumerated in scripts/approved-artifacts.txt: the reviewed,
+# sanitized carve-out set deliberately shipped with the audit. Approved files
+# pass silently; anything new still warns; manifest entries missing from the
+# tree warn too (a stale manifest is as misleading as an unreviewed artifact).
+MANIFEST="scripts/approved-artifacts.txt"
+declare -A APPROVED=()
+if [ -f "$MANIFEST" ]; then
+  while IFS= read -r mline; do
+    case "$mline" in ''|'#'*) continue ;; esac
+    APPROVED["$mline"]=unseen
+  done < "$MANIFEST"
+fi
+approved_count=0
 for f in "${FILES[@]}"; do
   case "$f" in
     */experiments/*|*/fixtures/*|*/repro/*|experiments/*|fixtures/*|repro/*)
       base="${f##*/}"
-      case "$base" in .gitkeep|README.md) ;; *) warn "local-eval artifact under a quarantine dir (review before publishing): $f" ;; esac
+      case "$base" in .gitkeep|README.md) continue ;; esac
+      if [ -n "${APPROVED[$f]:-}" ]; then
+        APPROVED["$f"]=seen
+        approved_count=$((approved_count + 1))
+      else
+        warn "local-eval artifact under a quarantine dir, NOT in $MANIFEST (review before publishing): $f"
+      fi
       ;;
   esac
+done
+if [ "$approved_count" -gt 0 ]; then
+  info "$approved_count local-eval artifact(s) matched the reviewed carve-out manifest ($MANIFEST)"
+fi
+for a in "${!APPROVED[@]}"; do
+  [ "${APPROVED[$a]}" = seen ] || warn "$MANIFEST lists a file not in the publication tree: $a"
 done
 
 # ---- summary ----------------------------------------------------------------

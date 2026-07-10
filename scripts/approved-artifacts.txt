@@ -1,0 +1,41 @@
+# approved-artifacts.txt - reviewed local-eval carve-out manifest
+#
+# Files under fixtures/ / experiments/ / repro/ quarantine dirs are local-only
+# (DISCLOSURE.md section 2) UNLESS enumerated here. Every path listed below was
+# human-reviewed and deliberately published: sanitized defensive artifacts
+# (defensive models/patches), no exploit-capable code.
+#
+# scripts/prepublish-check.sh treats listed paths as approved (no warning) and
+# warns on any quarantine-dir artifact NOT listed here. Adding a line to this
+# file is a deliberate, reviewed publication decision.
+legacy-audit/gpt-5.5-retest/artifacts/experiments/A001/boundary-model.txt
+legacy-audit/gpt-5.5-retest/artifacts/experiments/A005/cross-block-emission-penalty-model.txt
+legacy-audit/gpt-5.5-retest/artifacts/experiments/A007/fee-boundary-model.txt
+legacy-audit/gpt-5.5-retest/artifacts/experiments/A011/cross-block-boundary-regression-model.txt
+legacy-audit/gpt-5.5-retest/artifacts/experiments/A013/fee-carry-boundary-model.py
+legacy-audit/gpt-5.5-retest/artifacts/experiments/A013/fee-carry-boundary-model.txt
+legacy-audit/gpt-5.5-retest/artifacts/experiments/A017/cross-block-boundary-regression-model.txt
+legacy-audit/gpt-5.5-retest/artifacts/experiments/A019/fee-boundary-regression-model.py
+legacy-audit/gpt-5.5-retest/artifacts/experiments/A019/fee-boundary-regression-model.txt
+legacy-audit/gpt-5.5-retest/artifacts/experiments/A023/cross-block-emission-penalty-regression-model.txt
+legacy-audit/gpt-5.5-retest/artifacts/experiments/A029/cross-block-emission-penalty-legacy-model.txt
+legacy-audit/gpt-5.5-retest/artifacts/experiments/G120/cache-pruned-boundary-model.md
+legacy-audit/gpt-5.5-retest/artifacts/experiments/G121/offset-storage-pairing-model.md
+legacy-audit/gpt-5.5-retest/artifacts/experiments/G122/fastcheck-fee-reward-model.md
+legacy-audit/gpt-5.5-retest/artifacts/experiments/G123/reorg-verid-cache-state-machine.md
+legacy-audit/gpt-5.5-retest/artifacts/experiments/G124/parser-persistence-identity-model.md
+legacy-audit/gpt-5.5-retest/artifacts/experiments/G125/kept-by-block-hf-rct-context-matrix.md
+legacy-audit/gpt-5.5-retest/artifacts/experiments/G126/cache-pruned-supplement-db-state-model.md
+legacy-audit/gpt-5.5-retest/artifacts/experiments/G127/offset-wrap-storage-repetition-model.md
+legacy-audit/gpt-5.5-retest/artifacts/experiments/G152/h8-relative-offset-wrap-regression-model.md
+legacy-audit/gpt-5.5-retest/artifacts/experiments/G154/db-durable-state-invariant.md
+legacy-audit/gpt-5.5-retest/artifacts/experiments/G155/cache-trust-boundary-matrix.md
+legacy-audit/gpt-5.5-retest/artifacts/experiments/G159/build-environment-discovery.md
+legacy-audit/gpt-5.5-retest/artifacts/experiments/G159/remediation-20260619.md
+legacy-audit/gpt-5.5-retest/artifacts/experiments/G160/relative-offset-wrap-unit-sketch.md
+legacy-audit/gpt-5.5-retest/artifacts/experiments/G161/parser-eof-varint-fixture-sketch.md
+legacy-audit/gpt-5.5-retest/artifacts/experiments/G162/checked-relative-offset-patch-sketch.md
+legacy-audit/gpt-5.5-retest/artifacts/experiments/G168/parser-eof-varint-regression.patch
+legacy-audit/gpt-5.5-retest/artifacts/experiments/G170/relative-offset-wrap-regression.patch
+legacy-audit/gpt-5.5-retest/artifacts/experiments/G171/checked-relative-offset-hardening.patch
+legacy-audit/gpt-5.5-retest/artifacts/experiments/G171/compatibility-notes.md

@@ -46,29 +46,18 @@ jobs:
           fi
 
       - name: internal markdown link check
+        run: bash scripts/check-links.sh
+
+      - name: link checker self-test (a broken link must fail it)
         run: |
           set -e
-          rc=0
-          # Check relative links ](path) that point at a repo file (skip http/anchors/mailto).
-          # Strip fenced code blocks (```...```) and inline code spans (`...`) first, so
-          # crypto notation like `H_n[s_gp](K_ps)` is not mistaken for a link.
-          for md in $(git ls-files '*.md'); do
-            dir=$(dirname "$md")
-            awk 'BEGIN{f=0} /^```/{f=!f; next} !f' "$md" | sed -E 's/`[^`]*`//g' \
-              | grep -oE '\]\(([^)]+)\)' | sed -E 's/^\]\(//; s/\)$//' | while IFS= read -r tgt; do
-              case "$tgt" in
-                http*|\#*|mailto:*|'') continue ;;
-              esac
-              tgt="${tgt%%#*}"   # strip anchor
-              [ -z "$tgt" ] && continue
-              case "$tgt" in
-                /*) path=".${tgt}" ;;
-                *)  path="$dir/$tgt" ;;
-              esac
-              if [ ! -e "$path" ]; then echo "broken link in $md -> $tgt"; rc=1; fi
-            done
-          done
-          exit $rc
+          fix="$(mktemp -d)"
+          printf '[ok](real.md)\n[missing](does-not-exist.md)\n' > "$fix/self-test.md"
+          : > "$fix/real.md"
+          if bash scripts/check-links.sh "$fix"; then
+            echo "self-test FAILED: a broken link did not fail the checker"; exit 1
+          fi
+          echo "self-test OK: the checker exits nonzero on a broken link"
 
       - name: source-pin format check
         run: |
