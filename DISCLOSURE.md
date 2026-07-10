@@ -1,7 +1,7 @@
 # DISCLOSURE.md - binding responsible-disclosure & artifact-handling policy
 
 **Read this before producing any artifact.** This is the single source of truth for
-safety and disclosure in this workspace; `CLAUDE.md` and the per-audit `PLAN.md` (e.g.
+safety and disclosure in this workspace; `AGENTS.md` and the per-audit `PLAN.md` (e.g.
 `legacy-audit/PLAN.md`) only point here.
 It is aligned with Monero's [VULNERABILITY_RESPONSE_PROCESS.md](https://github.com/monero-project/meta/blob/master/VULNERABILITY_RESPONSE_PROCESS.md) (VRP).
 

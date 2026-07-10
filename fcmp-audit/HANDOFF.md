@@ -51,7 +51,7 @@ Single entry point for the **bug-finding phase** (phase 3). Read this, then
 - `fcmp-audit/` (here) — this exercise. `README.md` (orientation), `BLOCKERS.md` (THIS phase's safety-gate
   log — the legacy one is not reused), `HANDOFF.md` (this file). **Record per-target verdicts here** (one
   file per target, e.g. `T2-balance-binding.md`).
-- `../CLAUDE.md` / `../AGENTS.md` / `../DISCLOSURE.md` — shared charter/policy.
+- `../AGENTS.md` / `../DISCLOSURE.md` — shared charter/policy.
 
 ## Pins, source trees, gotchas
 

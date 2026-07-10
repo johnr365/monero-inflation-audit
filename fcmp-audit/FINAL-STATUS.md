@@ -17,7 +17,7 @@ in the delta handbook. No safety-gate (credible inflation/double-spend candidate
 ## Methodology
 
 - **100% AI-executed.** A human directed scope/priorities only; all reading, reasoning, hypothesis
-  generation/ranking, and verdict-writing was done by AI. Per `../CLAUDE.md` charter.
+  generation/ranking, and verdict-writing was done by AI. Per the workspace charter (`../README.md`).
 - **Static-only.** No build, no execution against any network (mainnet/testnet/stagenet/stressnet) —
   ever. Offline finite-field arithmetic over public constants was the only computation performed (the
   two T-ISOG calculators). Cloning public source / web reading is zero-risk per `../DISCLOSURE.md`.

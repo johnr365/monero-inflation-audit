@@ -5,7 +5,7 @@
 > remains the reference for how the map was produced. Read it for context, not as the next-action guide.
 
 Everything below is on-disk and grounded; pins/commits are exact. Charter: find + responsibly disclose an
-inflation/double-spend bug in Monero (see `../CLAUDE.md`, `../DISCLOSURE.md`). 100% AI-executed.
+inflation/double-spend bug in Monero (see `../README.md`, `../DISCLOSURE.md`). 100% AI-executed.
 
 ## TL;DR — where we are
 
