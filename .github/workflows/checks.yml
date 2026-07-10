@@ -36,12 +36,9 @@ jobs:
           done
           for l in $(git ls-files '*.jsonl'); do
             echo "validate JSONL $l"
-            n=0
-            while IFS= read -r line; do
-              n=$((n+1))
-              [ -z "$line" ] && continue
-              echo "$line" | jq empty || { echo "bad JSON at $l:$n"; exit 1; }
-            done < "$l"
+            # These .jsonl files hold pretty-printed (multi-line) JSON records, so validate
+            # each file as a whole JSON stream rather than one object per physical line.
+            jq empty "$l" || { echo "invalid JSON stream in $l"; exit 1; }
           done
           # audit-index.json conforms to its schema, if a validator is available
           if [ -f audit-index.json ] && [ -f audit-index.schema.json ]; then
