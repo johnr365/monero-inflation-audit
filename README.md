@@ -172,6 +172,6 @@ gitignored local cache; their canonical sources are listed in
 
 100% AI-executed defensive research. Baseline tag: `baseline-2026-07` (a fork can
 `git diff baseline-2026-07..HEAD` to isolate exactly what a second model changed);
-recommended checkout: `baseline-2026-07.1`, the known-good corrected baseline.
+recommended checkout: the latest `baseline-2026-07.x` release.
 Citation metadata: [`CITATION.cff`](CITATION.cff). Licensed MIT
 ([`LICENSE`](LICENSE)) — covers the audit artifacts only.
