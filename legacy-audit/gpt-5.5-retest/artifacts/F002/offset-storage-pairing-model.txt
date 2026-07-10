@@ -1,0 +1,4 @@
+case amount rel abs db_complete selected_rows verifier_ring_material verdict
+rct_wrap_duplicate_existing 0 [5, 18446744073709551615, 1] [5, 4, 5] True [(5, 'pk0_5', 'stored_C0_5'), (4, 'pk0_4', 'stored_C0_4'), (5, 'pk0_5', 'stored_C0_5')] reaches_proof_with_exact_db_rows
+transparent_wrap_nonduplicate_existing 7 [5, 18446744073709551615, 7] [5, 4, 11] True [(5, 'pk7_5', 'zeroCommit(7)'), (4, 'pk7_4', 'zeroCommit(7)'), (11, 'pk7_11', 'zeroCommit(7)')] reaches_proof_with_exact_db_rows
+missing_wrapped_row 0 [5, 18446744073709551615, 7] [5, 4, 11] False [(5, 'pk0_5', 'stored_C0_5'), (4, 'pk0_4', 'stored_C0_4')] reject_before_proof_on_short_lookup

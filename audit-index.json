@@ -1,0 +1,1186 @@
+{
+  "$schema": "./audit-index.schema.json",
+  "generated": "2026-07-10",
+  "pins": {
+    "legacy": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+    "fcmp_fork": "8ed2f782517db08bd6069517b7dcc2959b816e69",
+    "fcmp_base": "230de379498039b5ca229ab80d4dd04812bb33cd",
+    "monero_oxide": "0e438aed2cce5c0ab8a935916c1a89bb0077f97f"
+  },
+  "claims": [
+    {
+      "id": "A1",
+      "phase": "legacy-phase-1",
+      "statement": "The BP+ range proof binds exactly the output commitments the balance equation sums; V is not on the wire but rebuilt from outPk.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I4"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:9",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/ringct/rctSigs.cpp",
+        "line": 1403
+      }
+    },
+    {
+      "id": "A2",
+      "phase": "legacy-phase-1",
+      "statement": "outPk.mask/pseudoOuts are not subgroup-checked (no torsion check) before the balance sum, though the decode still rejects off-curve/non-canonical points.",
+      "verdict": "closed-negative",
+      "qualification": "no subgroup check by design; torsion's real surface is the key image (I2/A6), not balance.",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:10",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/ringct/rctOps.cpp",
+        "line": 438
+      }
+    },
+    {
+      "id": "A5",
+      "phase": "legacy-phase-1",
+      "statement": "Torsion on outPk.mask/pseudoOuts cannot inflate the balance equation because value lives only in the prime-order subgroup.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I6"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:11",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/ringct/rctSigs.cpp",
+        "line": 1403
+      }
+    },
+    {
+      "id": "A3",
+      "phase": "legacy-phase-1",
+      "statement": "The attacker cannot independently control the range-proof V, since FIELD(V) is omitted from serialization and V is rebuilt from outPk.",
+      "verdict": "closed-negative",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:12",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/ringct/rctTypes.h",
+        "line": 265
+      }
+    },
+    {
+      "id": "A4",
+      "phase": "legacy-phase-1",
+      "statement": "The legacy (non-plus) Bulletproof path binds V to outPk by the same reconstruction.",
+      "verdict": "confirmed",
+      "qualification": "status strengthened, not fully closed; the legacy BP path is likely not consensus-reachable at hf15.",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:13",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_basic/cryptonote_format_utils.cpp",
+        "line": 191
+      }
+    },
+    {
+      "id": "A6",
+      "phase": "legacy-phase-1",
+      "statement": "A correct prime-order subgroup check (l*KI==O) is applied to every input key image on the consensus path.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I2"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:14",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/cryptonote_core.cpp",
+        "line": 1073
+      }
+    },
+    {
+      "id": "A7",
+      "phase": "legacy-phase-1",
+      "statement": "The CLSAG/MLSAG ring signature does not itself force the key image into the prime-order subgroup, making A6's explicit check load-bearing.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I2"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:15",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/ringct/rctSigs.cpp",
+        "line": 901
+      }
+    },
+    {
+      "id": "A8",
+      "phase": "legacy-phase-1",
+      "statement": "ver_non_input_consensus (containing the KI subgroup check) runs before every tx joining a tip main-chain block, with an HF-transition re-validation backstop.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I2"
+      ],
+      "qualification": "residual: set-sites unverified for non-mainnet/unlocked-fork chains.",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:16",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/tx_verification_utils.cpp",
+        "line": 489
+      }
+    },
+    {
+      "id": "A9",
+      "phase": "legacy-phase-1",
+      "statement": "The ring-sig verification cache cannot skip ring verification for a tx whose ring/message differs from what was validated.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I1"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:17",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/tx_verification_utils.cpp",
+        "line": 374
+      }
+    },
+    {
+      "id": "A10",
+      "phase": "legacy-phase-1",
+      "statement": "The encrypted amount ecdhInfo and its decode are outside consensus; inflation protection is entirely commitment-based.",
+      "verdict": "closed-negative",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:18",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/ringct/rctSigs.cpp",
+        "line": 1403
+      }
+    },
+    {
+      "id": "A12",
+      "phase": "legacy-phase-1",
+      "statement": "The recent bulk are_key_images_spent batch read is RPC-only and not on the consensus double-spend gate.",
+      "verdict": "closed-negative",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:19",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/blockchain_db/lmdb/db_lmdb.cpp",
+        "line": 3548
+      }
+    },
+    {
+      "id": "A11",
+      "phase": "legacy-phase-1",
+      "statement": "The three recent removed-rule commits left no inflation/double-spend regression at the pin.",
+      "verdict": "closed-negative",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:20",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/blockchain.cpp",
+        "line": 3092
+      }
+    },
+    {
+      "id": "A13",
+      "phase": "legacy-phase-1",
+      "statement": "The BP+ Fiat-Shamir transcript is sound against the Frozen-Heart class, binding V and A before the challenges.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I5"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:21",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/ringct/bulletproofs_plus.cc",
+        "line": 841
+      }
+    },
+    {
+      "id": "A14",
+      "phase": "legacy-phase-1",
+      "statement": "BP+ batch verification is sound: a single invalid proof cannot be masked by neighbors/weights, given fresh random per-proof weights.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I5"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:22",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/ringct/bulletproofs_plus.cc",
+        "line": 922
+      }
+    },
+    {
+      "id": "A15",
+      "phase": "legacy-phase-1",
+      "statement": "The BP+ output-count/M-padding binding is tight with no unconstrained padded slot; the range-proven V is always the balance-summed outPk.mask.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I4",
+        "I5"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:23",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/ringct/rctSigs.cpp",
+        "line": 1367
+      }
+    },
+    {
+      "id": "A16",
+      "phase": "legacy-phase-1",
+      "statement": "RCT-type version routing is sound: every consensus-reachable type runs both a range proof and a balance check, and only BP+ survives at HF16.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I7"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:24",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/blockchain.cpp",
+        "line": 3106
+      }
+    },
+    {
+      "id": "A17",
+      "phase": "legacy-phase-1",
+      "statement": "The three historical disclosure idioms have no uncovered consensus-inflation analog in the pinned code.",
+      "verdict": "closed-negative",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:25"
+    },
+    {
+      "id": "A18",
+      "phase": "legacy-phase-1",
+      "statement": "Block-level money conservation (coinbase cap, emission schedule, fee) is sound against inflation.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:26",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/blockchain.cpp",
+        "line": 1413
+      }
+    },
+    {
+      "id": "A19",
+      "phase": "legacy-phase-1",
+      "statement": "The CLSAG verifier binds every element its soundness proof requires; there is no forgery or key-image-binding gap.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I1",
+        "I3"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:27",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/ringct/rctSigs.cpp",
+        "line": 875
+      }
+    },
+    {
+      "id": "A20",
+      "phase": "legacy-phase-1",
+      "statement": "Legacy RCT types are doubly unreachable for new inflation, covered by the compiled hash-of-hashes and checkpoints with ~1M-block margin.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I7"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:28",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/hardforks/hardforks.cpp",
+        "line": 74
+      }
+    },
+    {
+      "id": "A21",
+      "phase": "legacy-phase-1",
+      "statement": "The input side of the balance is count-bound: every summed pseudoOut corresponds to exactly one CLSAG-verified input.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I6"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:29",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/ringct/rctSigs.cpp",
+        "line": 1373
+      }
+    },
+    {
+      "id": "A22",
+      "phase": "legacy-phase-1",
+      "statement": "The emission-cap input already_generated_coins is node-local and attacker-uninfluenceable.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "B2"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:30",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/blockchain.cpp",
+        "line": 4277
+      }
+    },
+    {
+      "id": "A23",
+      "phase": "legacy-phase-2",
+      "statement": "Key-image byte encoding is canonical on the consensus path, so the raw-byte-keyed spent-set is a faithful identity index.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I8"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:31",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/crypto/crypto-ops.c",
+        "line": 1333
+      }
+    },
+    {
+      "id": "A24",
+      "phase": "legacy-phase-2",
+      "statement": "Tx/block deserialization is canonical-strict: overlong varints, trailing bytes, and malformed RCT-type bytes are all rejected.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I8"
+      ],
+      "qualification": "core closed; 2 residuals carried and later closed in A25.",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:32",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/common/varint.h",
+        "line": 107
+      }
+    },
+    {
+      "id": "A25",
+      "phase": "legacy-phase-2",
+      "statement": "The two AA3 residuals are closed: unknown variant tags are rejected at parse and the lax parse overloads are consensus-split-safe.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I8"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:33",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/serialization/variant.h",
+        "line": 96
+      }
+    },
+    {
+      "id": "A26",
+      "phase": "legacy-phase-2",
+      "statement": "Enumerated consensus non-determinism and fail-open/control-flow candidates on the core path contain no new inflation/double-spend vector.",
+      "verdict": "closed-negative",
+      "qualification": "core closed; 3 residuals carried and later closed in A27.",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:34",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/blockchain.cpp",
+        "line": 3526
+      }
+    },
+    {
+      "id": "A27",
+      "phase": "legacy-phase-2",
+      "statement": "The three AA4/AA10 residuals close: ring-key resolution, active HF version, and reorg weight/coins state are deterministic pure functions of chain data.",
+      "verdict": "closed-negative",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:35",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/blockchain_db/lmdb/db_lmdb.cpp",
+        "line": 3435
+      }
+    },
+    {
+      "id": "A28",
+      "phase": "legacy-phase-2",
+      "statement": "Every ring member's (pubkey, commitment) pair is the genuine DB-sourced on-chain pair, with no type confusion or phantom/substituted commitment.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I3"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:36",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/tx_verification_utils.cpp",
+        "line": 61
+      }
+    },
+    {
+      "id": "A29",
+      "phase": "legacy-phase-2",
+      "statement": "Scalar non-canonicality cannot inflate or double-spend: sc_check rejects non-canonical signature scalars and the key image is scalar-independent.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I8"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:37",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/ringct/rctSigs.cpp",
+        "line": 884
+      }
+    },
+    {
+      "id": "A30",
+      "phase": "legacy-phase-2",
+      "statement": "Mempool-vs-block validation divergence admits no inflation: caches honor only correctly-bound entries and the double-spend check is never skipped by a cache hit.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I1"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:38",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/tx_verification_utils.cpp",
+        "line": 374
+      }
+    },
+    {
+      "id": "A31",
+      "phase": "legacy-phase-2",
+      "statement": "Cross-mechanism arithmetic at extremes creates no inflation; unguarded uint64 adds are deflationary-direction and the EC-point balance has ~180-bit mod-l margin.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I6",
+        "B3"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:39",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_basic/cryptonote_basic_impl.cpp",
+        "line": 83
+      }
+    },
+    {
+      "id": "A32",
+      "phase": "legacy-phase-2",
+      "statement": "The hard-fork transition window admits no inflation: the activation block is validated under the new rules and the value-conservation invariants are hf-independent.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I7"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:40",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_basic/hardfork.cpp",
+        "line": 155
+      }
+    },
+    {
+      "id": "A33",
+      "phase": "legacy-phase-2",
+      "statement": "Reorg/alt-chain validation asymmetry admits no inflation: the alt path defers validation and the reorg executor re-runs the identical full gauntlet with rollback.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I1"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:41",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/blockchain.cpp",
+        "line": 1184
+      }
+    },
+    {
+      "id": "A34",
+      "phase": "legacy-phase-2",
+      "statement": "Deep crypto-primitive correctness (multiexp/field/hash-to-point/equality) exposes no consensus-accept-flipping defect on the accept path.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I5",
+        "I6"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:42",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/ringct/bulletproofs_plus.cc",
+        "line": 1097
+      }
+    },
+    {
+      "id": "A35",
+      "phase": "legacy-phase-4",
+      "statement": "Computed confirmation that torsion on outPk.mask/pseudoOuts is value-free (A2/A5/A34), via an independent pure-Python ed25519 balance test.",
+      "verdict": "confirmed",
+      "qualification": "reasoning/computed-only; later faithful-binary confirmed (A55).",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:43",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/ringct/rctSigs.cpp",
+        "line": 1403
+      }
+    },
+    {
+      "id": "A36",
+      "phase": "legacy-phase-4",
+      "statement": "Computed confirmation that scalar non-canonicality cannot inflate or double-spend (A29), via an independent pure-Python CLSAG.",
+      "verdict": "confirmed",
+      "qualification": "reasoning/computed-only; later faithful-binary confirmed (A55).",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:44",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/ringct/rctSigs.cpp",
+        "line": 884
+      }
+    },
+    {
+      "id": "A37",
+      "phase": "legacy-phase-4",
+      "statement": "Computed confirmation that the wire encoding is canonical and injective (A23/A24), so neither two-encodings-one-KI nor two-blobs-one-txid is possible.",
+      "verdict": "confirmed",
+      "qualification": "reasoning/computed-only; later faithful-binary confirmed (A56).",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:45",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/crypto/crypto-ops.c",
+        "line": 1362
+      }
+    },
+    {
+      "id": "A38",
+      "phase": "legacy-phase-4",
+      "statement": "Computed reduced-form confirmation of BP+ batch-combination soundness (A13/A14): random per-proof weights make an invalid proof non-maskable.",
+      "verdict": "confirmed",
+      "qualification": "reduced-form batch layer only; later faithful-binary confirmed (A55).",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:46",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/ringct/bulletproofs_plus.cc",
+        "line": 922
+      }
+    },
+    {
+      "id": "A39",
+      "phase": "legacy-phase-4",
+      "statement": "Computed confirmation of A34's multiexp/field portion: three independent MSM algorithms agree on every adversarial edge and MSM==identity is faithful.",
+      "verdict": "confirmed",
+      "qualification": "reasoning/computed-only; later faithful-binary confirmed (A55).",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:47",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/ringct/bulletproofs_plus.cc",
+        "line": 1097
+      }
+    },
+    {
+      "id": "A40",
+      "phase": "legacy-phase-4",
+      "statement": "Raw-blob-length vs canonical-parsed-weight admits no inflation: weights are strict-parsed or canonically recomputed and the reward penalty is deflationary-only.",
+      "verdict": "closed-negative",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:48",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_basic/cryptonote_format_utils.cpp",
+        "line": 208
+      }
+    },
+    {
+      "id": "A41",
+      "phase": "legacy-phase-4",
+      "statement": "Miner-tx extra/merge-mining/nonce admit no inflation: no value is parsed from extra, which is an opaque, size-capped, hash-committed byte blob.",
+      "verdict": "closed-negative",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:49",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/blockchain.cpp",
+        "line": 1345
+      }
+    },
+    {
+      "id": "A42",
+      "phase": "legacy-phase-4",
+      "statement": "Coinbase/miner-tx structural edges admit no inflation beyond the A18 total bound: value is type-independent and fully summed with no hidden or committed coinbase value.",
+      "verdict": "closed-negative",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:50",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/blockchain.cpp",
+        "line": 1383
+      }
+    },
+    {
+      "id": "A43",
+      "phase": "legacy-phase-4",
+      "statement": "Deserialization entry-point breadth is complete and split-safe: every consensus-feeding decode is strict-before-commit or a non-gating lax path.",
+      "verdict": "closed-negative",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:51",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_basic/cryptonote_format_utils.cpp",
+        "line": 204
+      }
+    },
+    {
+      "id": "A44",
+      "phase": "legacy-phase-4",
+      "statement": "Differential vs current master finds no post-pin consensus regression: the intervening commits touch zero consensus files.",
+      "verdict": "closed-negative",
+      "qualification": "point-in-time delta (pin..master) only; not a forward guarantee.",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:52"
+    },
+    {
+      "id": "A45",
+      "phase": "legacy-phase-4",
+      "statement": "Composition-completeness: every clause of the RingCT conservation theorem maps to a pinned A-number with no unmapped seam.",
+      "verdict": "closed-negative",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:53"
+    },
+    {
+      "id": "A46",
+      "phase": "legacy-phase-5-6",
+      "statement": "The LMDB persistence layer faithfully stores/commits/returns what consensus validated: atomic block commit, blocked dup-tx double-indexing, byte-faithful round-trip.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "B5",
+        "B6",
+        "I3"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:54",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/blockchain_db/lmdb/db_lmdb.cpp",
+        "line": 3870
+      }
+    },
+    {
+      "id": "A47",
+      "phase": "legacy-phase-5-6",
+      "statement": "The parallelized per-tx/per-proof verification is fail-closed everywhere: unwritten slots, worker exceptions, and inline throws all force reject.",
+      "verdict": "closed-negative",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:55",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/ringct/rctSigs.cpp",
+        "line": 1299
+      }
+    },
+    {
+      "id": "A48",
+      "phase": "legacy-phase-5-6",
+      "statement": "A negative-control finite model confirms the modelled consensus check-set is necessary and sufficient, as dropping any one check yields an inflation counterexample.",
+      "verdict": "confirmed",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:56"
+    },
+    {
+      "id": "A49",
+      "phase": "legacy-phase-5-6",
+      "statement": "A blind red-team from two starved vantages surfaced zero genuinely novel inflation/double-spend angles beyond existing coverage.",
+      "verdict": "closed-negative",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:57"
+    },
+    {
+      "id": "A50",
+      "phase": "legacy-phase-5-6",
+      "statement": "The legacy cleartext v1 input-amount path is sound and non-tip-reachable, resolving the last open invariant cell B4.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "B4"
+      ],
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:58",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/cryptonote_core.cpp",
+        "line": 877
+      }
+    },
+    {
+      "id": "A51",
+      "phase": "legacy-phase-5-6",
+      "statement": "The checkpoint/compiled-hash fast-path suppression is attacker-unreachable for a novel tip block, and the coinbase cap and KI-dedup run unconditionally.",
+      "verdict": "closed-negative",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:59",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/blockchain.cpp",
+        "line": 3999
+      }
+    },
+    {
+      "id": "A52",
+      "phase": "legacy-phase-5-6",
+      "statement": "DB-sourced ring-member integrity holds across prune/reorg/pop: exact-key resolution yields missing-not-wrong output data (fail-closed).",
+      "verdict": "closed-negative",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:60",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/blockchain_db/lmdb/db_lmdb.cpp",
+        "line": 3445
+      }
+    },
+    {
+      "id": "A53",
+      "phase": "legacy-phase-5-6",
+      "statement": "There is no fail-open error channel on the accept path: every consensus validator's error/exception/missing-data path nets to reject.",
+      "verdict": "closed-negative",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:61",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/blockchain.cpp",
+        "line": 3329
+      }
+    },
+    {
+      "id": "A54",
+      "phase": "legacy-phase-5-6",
+      "statement": "The HF16 version/type routing whitelist admits exactly one new-tx construction (v2 + BP+); every weaker/legacy type is rejected.",
+      "verdict": "closed-negative",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:62",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/blockchain.cpp",
+        "line": 3192
+      }
+    },
+    {
+      "id": "A55",
+      "phase": "legacy-phase-5-6",
+      "statement": "Track B faithful-binary confirmation: the real Monero verifiers agree 6/6 with the Python predictions (A35/A36/A38/A39).",
+      "verdict": "confirmed",
+      "qualification": "faithful-binary confirmation done in an authorized non-charter build session.",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:63",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/ringct/rctSigs.cpp",
+        "line": 885
+      }
+    },
+    {
+      "id": "A56",
+      "phase": "legacy-phase-5-6",
+      "statement": "M2 differential deserializer confirmation: the real parser is canonical-injective over a 20k-iteration byte-mutation fuzz (A23/A24/A37).",
+      "verdict": "confirmed",
+      "qualification": "bounded to a v1 tx shape; v2/RingCT and block blobs still rest on the static A24/A37 argument.",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:64",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_basic/cryptonote_format_utils.cpp",
+        "line": 230
+      }
+    },
+    {
+      "id": "A57",
+      "phase": "legacy-phase-5-6",
+      "statement": "The hard-fork schedule constants are well-formed and fail-closed for inflation; a wrong constant causes a checkpoint-caught split, never minting.",
+      "verdict": "closed-negative",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/assumption-ledger.md:65",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_basic/hardfork.cpp",
+        "line": 73
+      }
+    },
+    {
+      "id": "I1",
+      "phase": "legacy-invariant",
+      "statement": "Every input key image is unique so no output is double-spent.",
+      "verdict": "confirmed",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/invariant-map.md:13",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/blockchain.cpp",
+        "line": 3488
+      }
+    },
+    {
+      "id": "I2",
+      "phase": "legacy-invariant",
+      "statement": "Every key image lies in the prime-order subgroup (torsion-free).",
+      "verdict": "confirmed",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/invariant-map.md:14",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/cryptonote_core.cpp",
+        "line": 1073
+      }
+    },
+    {
+      "id": "I3",
+      "phase": "legacy-invariant",
+      "statement": "Spend authorization: the signer owns a ring member and the referenced output exists and is mature.",
+      "verdict": "confirmed",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/invariant-map.md:15",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/blockchain.cpp",
+        "line": 3748
+      }
+    },
+    {
+      "id": "I4",
+      "phase": "legacy-invariant",
+      "statement": "Every RingCT amount commitment is well-formed.",
+      "verdict": "confirmed",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/invariant-map.md:16",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_basic/cryptonote_format_utils.cpp",
+        "line": 168
+      }
+    },
+    {
+      "id": "I5",
+      "phase": "legacy-invariant",
+      "statement": "Every hidden output amount is in range [0, 2^64) via the range proof.",
+      "verdict": "confirmed",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/invariant-map.md:17",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/ringct/bulletproofs_plus.cc",
+        "line": 799
+      }
+    },
+    {
+      "id": "I6",
+      "phase": "legacy-invariant",
+      "statement": "Balance: the sum of input pseudo-out commitments equals the sum of output commitments plus fee*H.",
+      "verdict": "confirmed",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/invariant-map.md:18",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/ringct/rctSigs.cpp",
+        "line": 1416
+      }
+    },
+    {
+      "id": "I7",
+      "phase": "legacy-invariant",
+      "statement": "Tx version/type cannot route around any of I1-I6.",
+      "verdict": "confirmed",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/invariant-map.md:19",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/blockchain.cpp",
+        "line": 3106
+      }
+    },
+    {
+      "id": "I8",
+      "phase": "legacy-invariant",
+      "statement": "The parsed tx bytes equal the object consensus verifies (parse == verified).",
+      "verdict": "confirmed",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/invariant-map.md:20",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_basic/cryptonote_format_utils.cpp",
+        "line": 204
+      }
+    },
+    {
+      "id": "B1",
+      "phase": "legacy-invariant",
+      "statement": "Coinbase total is bounded by the block-reward formula plus fees with no extra coinbase outputs.",
+      "verdict": "confirmed",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/invariant-map.md:26",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/blockchain.cpp",
+        "line": 1413
+      }
+    },
+    {
+      "id": "B2",
+      "phase": "legacy-invariant",
+      "statement": "The emission schedule / tail emission is enforced.",
+      "verdict": "confirmed",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/invariant-map.md:27",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_basic/cryptonote_basic_impl.cpp",
+        "line": 85
+      }
+    },
+    {
+      "id": "B3",
+      "phase": "legacy-invariant",
+      "statement": "Fees are non-negative and overflow-free when summed, and the balance fee equals the fee credited to the miner.",
+      "verdict": "confirmed",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/invariant-map.md:28",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/blockchain.cpp",
+        "line": 4260
+      }
+    },
+    {
+      "id": "B4",
+      "phase": "legacy-invariant",
+      "statement": "Legacy non-RingCT cleartext input amounts are summed correctly without overflow and cannot bypass the RingCT balance.",
+      "verdict": "confirmed",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/invariant-map.md:29",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/cryptonote_core/cryptonote_core.cpp",
+        "line": 877
+      }
+    },
+    {
+      "id": "B5",
+      "phase": "legacy-invariant",
+      "statement": "No duplicate output/key-offset refs within a tx and no duplicate key images or double-indexed tx across a block.",
+      "verdict": "confirmed",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/invariant-map.md:30",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/blockchain_db/lmdb/db_lmdb.cpp",
+        "line": 1268
+      }
+    },
+    {
+      "id": "B6",
+      "phase": "legacy-invariant",
+      "statement": "Block-level aggregation keeps cumulative supply consistent and the block commit atomic.",
+      "verdict": "confirmed",
+      "source_pin": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
+      "artifact_anchor": "legacy-audit/audit/invariant-map.md:31",
+      "source_anchor": {
+        "ref": "monero@101e607139",
+        "path": "src/blockchain_db/lmdb/db_lmdb.cpp",
+        "line": 3870
+      }
+    },
+    {
+      "id": "Target-1",
+      "phase": "fcmp",
+      "statement": "The FCMP++ linking tag is the legacy key image on a unified spent-set, so cross-scheme spent-set replay is designed out.",
+      "verdict": "closed-negative",
+      "invariants": [
+        "I1"
+      ],
+      "qualification": "designed out in the delta handbook; the linking tag is the same field/formula as the legacy key image.",
+      "source_pin": "8ed2f782517db08bd6069517b7dcc2959b816e69",
+      "artifact_anchor": "handbook-fcmp-delta/cross-scheme-spent-set.md:9"
+    },
+    {
+      "id": "T2",
+      "phase": "fcmp",
+      "statement": "The FCMP++ balance binding has no commitment-desync path; the exact bytes the verifier balances are the output commitments.",
+      "verdict": "refuted",
+      "invariants": [
+        "I6"
+      ],
+      "qualification": "release/RC revalidation pending; beta.2.0 consensus is not frozen and monero-oxide is a movable rev.",
+      "source_pin": "8ed2f782517db08bd6069517b7dcc2959b816e69",
+      "artifact_anchor": "fcmp-audit/T2-balance-binding.md:3",
+      "source_anchor": {
+        "ref": "monero-fcmp@8ed2f782",
+        "path": "src/ringct/rctSigs.cpp",
+        "line": 1438
+      }
+    },
+    {
+      "id": "T-ISOG",
+      "phase": "fcmp",
+      "statement": "The Wei25519 isogeny-map constants are correct (6/6 recomputed) and the map is injective on its valid domain.",
+      "verdict": "refuted",
+      "qualification": "torsion_check_vartime approach lacks published academic review (fail-safe, KI-backstopped); release/RC revalidation pending.",
+      "source_pin": "8ed2f782517db08bd6069517b7dcc2959b816e69",
+      "artifact_anchor": "fcmp-audit/T-ISOG-isogeny-consts.md:3",
+      "source_anchor": {
+        "ref": "monero-fcmp@8ed2f782",
+        "path": "src/crypto/crypto-ops-data.c",
+        "line": 880
+      }
+    },
+    {
+      "id": "T-DS",
+      "phase": "fcmp",
+      "statement": "The FCMP++ key-image torsion gate is mathematically complete and reached on every spent_keys-insert path before insert.",
+      "verdict": "refuted",
+      "invariants": [
+        "I1",
+        "I2"
+      ],
+      "qualification": "checkpoint fast path delegated to T-FAST.",
+      "source_pin": "8ed2f782517db08bd6069517b7dcc2959b816e69",
+      "artifact_anchor": "fcmp-audit/T-DS-keyimage-torsion.md:3",
+      "source_anchor": {
+        "ref": "monero-fcmp@8ed2f782",
+        "path": "src/cryptonote_core/cryptonote_core.cpp",
+        "line": 1109
+      }
+    },
+    {
+      "id": "T-VERID",
+      "phase": "fcmp",
+      "statement": "The verification-ID cache cannot skip a tx whose proof/ring differs, due to domain separation and fresh-root recompute.",
+      "verdict": "refuted",
+      "qualification": "release/RC revalidation pending; beta.2.0 consensus is not frozen and monero-oxide is a movable rev.",
+      "source_pin": "8ed2f782517db08bd6069517b7dcc2959b816e69",
+      "artifact_anchor": "fcmp-audit/T-VERID-cache-soundness.md:3",
+      "source_anchor": {
+        "ref": "monero-fcmp@8ed2f782",
+        "path": "src/cryptonote_core/blockchain.cpp",
+        "line": 3946
+      }
+    },
+    {
+      "id": "T-FAST",
+      "phase": "fcmp",
+      "statement": "fast_check is reachable only for a block whose hash matches an attacker-uncontrollable baked checkpoint root.",
+      "verdict": "refuted",
+      "invariants": [
+        "I7"
+      ],
+      "qualification": "rests on the honest-binary/deployment assumption (baked hash trusted).",
+      "source_pin": "8ed2f782517db08bd6069517b7dcc2959b816e69",
+      "artifact_anchor": "fcmp-audit/T-FAST-checkpoint-skip.md:3",
+      "source_anchor": {
+        "ref": "monero-fcmp@8ed2f782",
+        "path": "src/cryptonote_core/blockchain.cpp",
+        "line": 4532
+      }
+    },
+    {
+      "id": "T-COINBASE",
+      "phase": "fcmp",
+      "statement": "Every coinbase/v1 output leaf commitment is the verifier-recomputed deterministic value, not an attacker knob.",
+      "verdict": "refuted",
+      "invariants": [
+        "B1"
+      ],
+      "qualification": "release/RC revalidation pending; beta.2.0 consensus is not frozen and monero-oxide is a movable rev.",
+      "source_pin": "8ed2f782517db08bd6069517b7dcc2959b816e69",
+      "artifact_anchor": "fcmp-audit/T-COINBASE-leaf-commitment.md:3",
+      "source_anchor": {
+        "ref": "monero-fcmp@8ed2f782",
+        "path": "src/cryptonote_basic/cryptonote_format_utils.cpp",
+        "line": 1113
+      }
+    },
+    {
+      "id": "T-OXIDE-SOUND",
+      "phase": "fcmp",
+      "statement": "The FCMP++ proof-system integration strands are refuted; only the irreducible per-proof ZK soundness core remains.",
+      "verdict": "partial-kill",
+      "invariants": [
+        "I5"
+      ],
+      "qualification": "integration refuted; the per-proof ZK core is logged as B-OXIDE-SOUND-CORE; release/RC revalidation pending.",
+      "source_pin": "8ed2f782517db08bd6069517b7dcc2959b816e69",
+      "artifact_anchor": "fcmp-audit/T-OXIDE-SOUND-zk-core.md:3",
+      "source_anchor": {
+        "ref": "monero-oxide@0e438aed",
+        "path": "crypto/fcmps/ec-gadgets/src/dlog.rs",
+        "line": 340
+      }
+    },
+    {
+      "id": "T-CURVETREE-DB",
+      "phase": "fcmp",
+      "statement": "Consensus verification depends only on the block-header-bound tree root, not on path resolution, so DB divergence fails closed.",
+      "verdict": "refuted",
+      "invariants": [
+        "I3"
+      ],
+      "qualification": "release/RC revalidation pending; beta.2.0 consensus is not frozen and monero-oxide is a movable rev.",
+      "source_pin": "8ed2f782517db08bd6069517b7dcc2959b816e69",
+      "artifact_anchor": "fcmp-audit/T-CURVETREE-DB-faithfulness.md:3",
+      "source_anchor": {
+        "ref": "monero-fcmp@8ed2f782",
+        "path": "src/cryptonote_core/blockchain.cpp",
+        "line": 4595
+      }
+    },
+    {
+      "id": "T-HASHTOPOINT",
+      "phase": "fcmp",
+      "statement": "The key-image-generator hash-to-point selector is a pure function of the immutable output type, designed out of cross-scheme splits.",
+      "verdict": "refuted",
+      "invariants": [
+        "I2"
+      ],
+      "qualification": "future output variants must remain exhaustive.",
+      "source_pin": "8ed2f782517db08bd6069517b7dcc2959b816e69",
+      "artifact_anchor": "fcmp-audit/T-HASHTOPOINT-keyimage-generator.md:3",
+      "source_anchor": {
+        "ref": "monero-fcmp@8ed2f782",
+        "path": "src/fcmp_pp/fcmp_pp_types.cpp",
+        "line": 365
+      }
+    },
+    {
+      "id": "B-OXIDE-SOUND-CORE",
+      "phase": "fcmp",
+      "statement": "Per-proof ZK soundness of the divisor-dlog gadget composed with Generalized Bulletproofs and IPA cannot be established or refuted by source reading and requires external proof/audit evidence.",
+      "verdict": "missing-input",
+      "qualification": "external proof/audit evidence required; a known-open community/MRL item, not a bug and not a discovery of this project.",
+      "source_pin": "8ed2f782517db08bd6069517b7dcc2959b816e69",
+      "artifact_anchor": "fcmp-audit/B-OXIDE-SOUND-CORE-resolution.md:29",
+      "source_anchor": {
+        "ref": "monero-oxide@0e438aed",
+        "path": "crypto/fcmps/ec-gadgets/src/dlog.rs",
+        "line": 525
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+# Upstream Monero source is cloned separately, not tracked in this research repo
+/monero/
+
+# Personal HTML-render utility (not project tooling)
+md2html/
+
+# Claude Code session/harness state
+.claude/
+
+# Rendered HTML (regenerated from .md)
+legacy-audit/PLAN.html
+legacy-audit/FINDINGS.html
+
+# Reference paper binaries are a local cache; the tracked manifest
+# (legacy-audit/research/papers/README.md) records source URLs so they're reproducible.
+legacy-audit/research/papers/*.pdf
+legacy-audit/research/papers/*.html
+
+# Local-only research artifacts (DISCLOSURE.md): exploit construction,
+# inflationary-tx PoCs, and reproduction output must never be pushed.
+# Track the dirs (via .gitkeep) but ignore everything else inside them.
+# Re-anchored to the per-audit subfolders after the 2026-06-22 reorg.
+legacy-audit/fixtures/*
+!legacy-audit/fixtures/.gitkeep
+legacy-audit/experiments/*
+!legacy-audit/experiments/.gitkeep
+legacy-audit/repro/*
+!legacy-audit/repro/.gitkeep
+fcmp-audit/fixtures/*
+!fcmp-audit/fixtures/.gitkeep
+fcmp-audit/experiments/*
+!fcmp-audit/experiments/.gitkeep
+fcmp-audit/repro/*
+!fcmp-audit/repro/.gitkeep
+fcmp-insider-audit/repro/*
+!fcmp-insider-audit/repro/.gitkeep
+hb-staging/
+
+# Excluded from publication (kept on disk, never pushed):
+# - insider-code audit scaffold (no findings; out of publish scope)
+# - editor workspace file (empty; would leak local-machine layout)
+# - working publication-planning docs
+/fcmp-insider-audit/
+/INSIDER-AUDIT-PLAN.md
+*.code-workspace
+/PUBLISH-PLAN.md

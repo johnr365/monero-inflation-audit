@@ -1,0 +1,8 @@
+case rel abs semantic_hf6plus db_exact duplicate_abs consensus_frontend
+direct_duplicate_zero_delta [5, 0] [5, 5] False True True rejects_before_proof
+wrap_duplicate_existing [5, 18446744073709551615, 1] [5, 4, 5] True True True reaches_proof_with_real_outputs
+wrap_duplicate_missing_one [5, 18446744073709551615, 1] [5, 4, 5] True False True rejects_before_proof
+wrap_low_nonduplicate_existing [5, 18446744073709551615, 7] [5, 4, 11] True True False reaches_proof_with_real_outputs
+wrap_high_missing [5, 18446744073709551612, 9] [5, 1, 10] True True False reaches_proof_with_real_outputs
+small_width_8_duplicate_with_all_low_existing ((0, 1, 255), (0, 1, 0))
+small_width_12_duplicate_with_all_low_existing ((0, 1, 4095), (0, 1, 0))

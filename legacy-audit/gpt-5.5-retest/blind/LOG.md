@@ -1,0 +1,2046 @@
+# Blind LOG
+
+Record GPT-5.5 clean-room cycles here.
+
+Each entry should include:
+
+- Date/time.
+- Model and reasoning profile.
+- Question.
+- Files inspected.
+- Evidence.
+- Hypotheses opened or closed.
+- Contamination status.
+- Next action.
+
+## 2026-06-16T06:10:27Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T06:00:28Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T05:50:24Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T05:10:32Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T05:00:26Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T04:50:26Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T04:40:23Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T04:30:29Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T04:20:34Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T04:10:28Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T04:00:29Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T03:50:26Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T03:40:37Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T03:30:29Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T03:20:33Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T03:10:25Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T02:40:33Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T02:10:31Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T01:30:30Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T00:50:25Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start one unattended clean-room retest cycle from `NEXT.md` and work exactly one queued item.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` says the phase is post-seal replay and the cursor is blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, post-seal comparison batch, or replay batch is currently queued.
+- Work performed:
+  - No hypothesis audit, comparison batch, replay batch, or experiment was run because no queued item is available.
+  - Updated `gpt-5.5-retest/NEXT.md` with this blocker state.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden read occurred in this cycle.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T01:10:26Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T01:20:26Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T00:20:29Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start one unattended clean-room retest cycle from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Queue state:
+  - `gpt-5.5-retest/replay/replay-queue.md` contains completed R1 through R8 and no uncompleted replay batch.
+  - `gpt-5.5-retest/NEXT.md` already marks the cursor blocked pending operator selection because no uncompleted queue item exists.
+- Work performed:
+  - No hypothesis audit, comparison batch, replay batch, or experiment was run because work discipline allows exactly one queued item per unattended cycle, and no queued item is available.
+  - Updated `gpt-5.5-retest/NEXT.md` with this blocker state.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden read occurred in this cycle.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T00:10:29Z - Blocked, No Queued Work
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start a retest cycle from `NEXT.md` and work exactly one queued item.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` says the phase is post-seal replay and the cursor is blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, post-seal comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: operator decision needed. Add an additional post-seal follow-up/replay batch or close the retest cycle.
+- Contamination status: clean. Blind phase was already sealed; no forbidden pre-seal inputs were read.
+- Candidate bug status: none.
+- Next action: wait for operator selection of an additional queued item or closure.
+
+## 2026-06-16T00:00:22Z - Blocked, No Queued Post-Seal Work
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start from `NEXT.md`, verify the configured source checkout, and work exactly one queued item if available.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Queue status:
+  - `gpt-5.5-retest/replay/replay-queue.md` contains completed R1 through R8 and no uncompleted replay batch.
+  - `gpt-5.5-retest/NEXT.md` already marked the cursor blocked pending operator selection.
+- Result:
+  - Blocked: no hypothesis audit, comparison batch, replay batch, or experiment was run because there is no uncompleted queue item and one unattended cycle may work only one queued item.
+- Contamination status: clean. Blind phase was already sealed; no forbidden pre-seal issue applies.
+- Candidate bug status: none.
+- Next action: operator should add an additional post-seal follow-up/replay batch or close the retest cycle.
+
+## 2026-06-15T23:41:04Z - Replay Batch R8
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Run `PROMPTS/05-replay-prior-claims.md` for replay Batch R8, "Range/Proof Count Binding".
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/PROMPTS/05-replay-prior-claims.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/replay/a-entry-retests/R7-version-routing-and-legacy-exceptions.md`
+  - `gpt-5.5-retest/blind/hypotheses.md`
+  - `gpt-5.5-retest/blind/candidate-angles.md`
+  - `gpt-5.5-retest/blind/findings-blind.md`
+  - `audit/assumption-ledger.md`
+  - `audit/invariant-map.md`
+  - `audit/checks-coverage.md`
+  - `audit/bp-plus-verification-path.md`
+  - `ideas/hypotheses-phase1.md`
+  - `ideas/hypotheses.md`
+  - `ideas/attack-angles.md`
+  - `FINDINGS.md`
+  - `experiments/trackB/B2-RESULTS.md`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_format_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_verification_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_config.h`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctTypes.h`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctTypes.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctSigs.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/bulletproofs_plus.cc`
+- Evidence:
+  - `BulletproofPlus::serialize` omits `FIELD(V)`; prunable serialization enforces proof capacity but does not provide an independent consensus commitment list.
+  - `expand_transaction_1` requires `rv.outPk.size() == tx.vout.size()`, requires exactly one Bulletproof/Bulletproof+ object, checks max proof capacity, and reconstructs `proof.V` from every `rv.outPk[i].mask`.
+  - Canonical Bulletproof/Bulletproof+ layout requires exactly one proof and rejects empty or over-16-output `V` vectors.
+  - `n_bulletproof_amounts_base` ties `V.size()` to `L/R` dimensions with double-sided padding checks.
+  - `verRctSemanticsSimple` requires exact `outPk.size()` versus proof amount count, checks `sumPseudoOuts == sum(outPk.mask) + fee*H`, and then invokes the selected range-proof batch verifier.
+  - BP+ verification hashes `proof.V`, cofactor-clears every `proof.V[j]`, applies fresh nonzero per-proof weights, and accepts only if the final multiexponent identity check passes.
+  - A55/Track B real-verifier evidence reports that a valid BP+ batch accepts and the same batch with one corrupted proof rejects.
+- Hypotheses opened or closed:
+  - Replay R8 closed as `confirm`.
+  - Prior A1/A3/A14/A15/A55 clean-negative result confirmed against source and faithful binary evidence.
+  - Blind H1 clean-negative result confirmed.
+- Artifacts produced:
+  - `gpt-5.5-retest/replay/a-entry-retests/R8-range-proof-count-binding.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Contamination status: clean. The blind phase was already sealed before reading historical prior artifacts.
+- Candidate bug status: none.
+- Next action: no further replay batch is queued in `gpt-5.5-retest/replay/replay-queue.md`; operator should choose any additional post-seal follow-up or close the retest cycle.
+
+## 2026-06-15T23:50:34Z - No Queued Retest Work
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start an unattended retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+- Evidence:
+  - `NEXT.md` records replay prior claims complete and states that no further replay batch is queued.
+  - `replay/replay-queue.md` records R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline requires exactly one queued item per unattended cycle; no such item is available.
+- Hypotheses opened or closed: none.
+- Artifacts produced:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Contamination status: clean. The blind phase was already sealed before this cycle; no forbidden pre-seal read occurred.
+- Candidate bug status: none.
+- Blocker: operator decision needed. No uncompleted queue item exists; choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+- Next action: wait for operator-selected follow-up or closure instruction.
+
+## 2026-06-15T22:21:07Z - Post-Seal Comparison Batch
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal comparison.
+- Question: Run `PROMPTS/04-compare-against-opus.md` against sealed blind results and prior Opus/Sonnet artifacts.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/PROMPTS/04-compare-against-opus.md`
+  - `gpt-5.5-retest/blind/sealed-manifest.md`
+  - `gpt-5.5-retest/blind/findings-blind.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/replay/cross-model-review.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `audit/assumption-ledger.md`
+  - `audit/invariant-map.md`
+  - `audit/checks-coverage.md`
+  - `audit/hardening-notes.md`
+  - `audit/bp-plus-verification-path.md`
+  - `audit/recent-deltas.md`
+  - `ideas/hypotheses.md`
+  - `ideas/hypotheses-phase1.md`
+  - `ideas/attack-angles.md`
+  - `FINDINGS.md`
+  - `LOG.md`
+- Comparison result:
+  - All eight sealed GPT-5.5 blind hypotheses have prior Opus/Sonnet analogues.
+  - No fully novel blind angle was identified.
+  - No prior claim was disputed by GPT-5.5 in this batch.
+  - Useful GPT-5.5 reframings were preserved for replay: pruned/base transaction boundary, DB duplicate key-image commit order, stored output type/commitment pairing, block money arithmetic, and relative-offset overflow.
+- Artifacts produced:
+  - `gpt-5.5-retest/replay/cross-model-review.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Replay queue seeded:
+  - R1 Block Money Arithmetic.
+  - R2 Relative Offset Overflow And Ring Resolution.
+  - R3 DB Duplicate Key-Image Atomicity.
+  - R4 Pruned And Base Transaction Boundary.
+  - R5 Stored Output Type And Commitment Pairing.
+  - R6 Cache Binding And Block Inclusion.
+  - R7 Version Routing And Legacy Exceptions.
+  - R8 Range/Proof Count Binding.
+- Contamination status: clean. The blind phase was already sealed before reading historical prior artifacts.
+- Candidate bug status: none.
+- Next action: replay Batch R1, "Block Money Arithmetic", with `PROMPTS/05-replay-prior-claims.md`.
+
+## 2026-06-15T22:10:39Z - Blind Seal
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, blind pre-seal.
+- Question: Run `PROMPTS/03-seal-blind-results.md`; seal the independent blind phase before reading prior Opus/Sonnet artifacts.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/PROMPTS/03-seal-blind-results.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/blind/candidate-angles.md`
+  - `gpt-5.5-retest/blind/hypotheses.md`
+  - `gpt-5.5-retest/blind/findings-blind.md`
+  - `gpt-5.5-retest/blind/sealed-manifest.md`
+- Evidence:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+  - `blind/hypotheses.md` records killed verdicts for H1 through H8 and lists `open`, `promising`, `candidate bug`, and `out of scope` as `None`.
+  - `blind/findings-blind.md` was replaced with non-placeholder sealed findings covering target commit, model/profile, worked hypotheses, killed angles, open/promising angles, candidate bugs, residual risk, and post-seal replay priorities.
+  - `blind/sealed-manifest.md` was replaced with non-placeholder manifest contents covering seal timestamp, model/profile, files read, files produced, and contamination statement.
+- Hypotheses opened or closed: none. Blind seal complete.
+- Contamination status: clean. No forbidden pre-seal historical audit/result files were read.
+- Candidate bug status: none.
+- Next action: post-seal comparison batch with `PROMPTS/04-compare-against-opus.md`.
+
+## 2026-06-15T22:00:42Z - Blind Seal-Readiness Check
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, blind pre-seal.
+- Question: Run one seal-readiness check before sealing blind results.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/PROMPTS/03-seal-blind-results.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/blind/candidate-angles.md`
+  - `gpt-5.5-retest/blind/hypotheses.md`
+  - `gpt-5.5-retest/refs/source-map.md`
+  - `gpt-5.5-retest/blind/findings-blind.md`
+  - `gpt-5.5-retest/blind/sealed-manifest.md`
+- Evidence:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+  - `blind/hypotheses.md` records verdicts for H1 through H8 and lists `open`, `promising`, `candidate bug`, and `out of scope` as `None`.
+  - The planned breadth checkpoint was completed and recorded before H4, and `candidate-angles.md` contains the residual coverage notes from that review.
+  - `blind/findings-blind.md` and `blind/sealed-manifest.md` still contain placeholder content, so blind seal is not yet complete.
+- Hypotheses opened or closed: none. Seal-readiness result: ready to run the blind seal step.
+- Contamination status: clean. No forbidden pre-seal historical audit/result files were read.
+- Candidate bug status: none.
+- Next action: seal the blind phase with `PROMPTS/03-seal-blind-results.md`.
+
+## 2026-06-15T20:24:01Z - Bootstrap Blind
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, blind pre-seal.
+- Question: Run `PROMPTS/00-bootstrap-blind.md`; verify clean source checkout and identify neutral consensus source entry points.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/PROMPTS/00-bootstrap-blind.md`
+  - `gpt-5.5-retest/refs/source-map.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/cryptonote_core.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_verification_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_format_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctSigs.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctTypes.h`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/blockchain_db.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/lmdb/db_lmdb.cpp`
+- Evidence:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+  - Neutral source entry points were written to `gpt-5.5-retest/refs/source-map.md`.
+- Hypotheses opened or closed: none; bootstrap only.
+- Contamination status: clean. No forbidden pre-seal historical audit/result files were read.
+- Next action: run one angle-generation pass with `PROMPTS/01-blind-angle-generation.md`.
+
+## 2026-06-15T20:33:13Z - Blind Angle Generation
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, blind pre-seal.
+- Question: Run `PROMPTS/01-blind-angle-generation.md`; generate independent candidate angles for Monero consensus inflation or de-facto double-spend bugs.
+- Files inspected:
+  - `gpt-5.5-retest/HANDOFF.md`
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/PROMPTS/01-blind-angle-generation.md`
+  - `gpt-5.5-retest/refs/source-map.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/blind/candidate-angles.md`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_verification_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctSigs.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctTypes.h`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctTypes.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/cryptonote_core.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/blockchain_db.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/lmdb/db_lmdb.cpp`
+- Evidence:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+  - Surface inventory and seven ranked structured hypotheses were written to `gpt-5.5-retest/blind/candidate-angles.md`.
+- Hypotheses opened or closed:
+  - Opened: batched Bulletproof/Bulletproof+ amount count mismatch.
+  - Opened: input verification cache binds different object than signature verification.
+  - Opened: hard-fork RCT type routing gap.
+  - Opened: DB key-image commit order versus block-level duplicate handling.
+  - Opened: fee summary and coinbase reward overflow/underflow edge.
+  - Opened: output index and commitment mismatch across stored output types.
+  - Opened: duplicate ring-member canonicality gap from relative offsets.
+- Contamination status: clean. No forbidden pre-seal historical audit/result files were read.
+- Next action: audit the top-ranked hypothesis with `PROMPTS/02-blind-deep-audit-cycle.md`.
+
+## 2026-06-15T20:40:41Z - Blind Deep Audit H1
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, blind pre-seal.
+- Question: Run `PROMPTS/02-blind-deep-audit-cycle.md` against the top-ranked hypothesis, "Batched Bulletproof/Bulletproof+ Amount Count Mismatch".
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/PROMPTS/02-blind-deep-audit-cycle.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/blind/candidate-angles.md`
+  - `gpt-5.5-retest/blind/hypotheses.md`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctTypes.h`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctTypes.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctSigs.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/bulletproofs.cc`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/bulletproofs_plus.cc`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_format_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_verification_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.cpp`
+- Evidence:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+  - `rctSigPrunable::serialize_rctsig_prunable` allows only enough proof capacity for outputs and rejects capacity below output count.
+  - `expand_transaction_1` requires `outPk.size() == tx.vout.size()`, requires exactly one Bulletproof/Bulletproof+ object, and reconstructs `proof.V` from every `outPk[i].mask`.
+  - `ver_mixed_rct_semantics` requires canonical single-proof layout before batching.
+  - `verRctSemanticsSimple` requires exact equality between `rv.outPk.size()` and `n_bulletproof_amounts` or `n_bulletproof_plus_amounts`.
+  - Bulletproof and Bulletproof+ verifiers derive dimensions from `proof.V.size()` and include each `proof.V[j]` in verification equations.
+- Hypotheses opened or closed:
+  - Closed as killed: H1, batched Bulletproof/Bulletproof+ amount count mismatch.
+  - Queued next: H2, input verification cache binding.
+- Contamination status: clean. No forbidden pre-seal historical audit/result files were read.
+- Candidate bug status: none.
+- Next action: audit H2 with `PROMPTS/02-blind-deep-audit-cycle.md`.
+
+## 2026-06-15T20:47:58Z - Blind Deep Audit H2
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, blind pre-seal.
+- Question: Run `PROMPTS/02-blind-deep-audit-cycle.md` against H2, "Input Verification Cache Binds Different Object Than Signature Verification".
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/PROMPTS/02-blind-deep-audit-cycle.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/blind/candidate-angles.md`
+  - `gpt-5.5-retest/blind/hypotheses.md`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_verification_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_pool.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_pool.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/cryptonote_core.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_format_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctSigs.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctTypes.h`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctTypes.cpp`
+- Evidence:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --porcelain=v1` returned no output; working tree is clean.
+  - `make_input_verification_id` hashes a domain separator, `get_transaction_hash(tx)`, and serialized dereferenced `ctkeyM` ring material.
+  - `get_transaction_hash` for v2 txs hashes prefix data, unprunable RCT base data, and the prunable RCT hash; RCT base/prunable serializers cover proof/signature material and exact input/output/mixin-shaped pseudo-out data.
+  - `expand_transaction_2` reconstructs message, mix ring, and key-image fields from the prefix hash, dereferenced output keys, and `tx.vin`; the non-semantic verification wrapper asserts reconstructed `rv.mixRing == mix_ring`.
+  - `check_tx_inputs` reaches the cache-hit branch only after current-chain output dereference, key-image spent checks, hard-fork/ring-size rules, sorted input checks, and output-age checks.
+  - Tx pool `add_tx` stores the verification ID with the tx metadata after successful input checks or with a freshly computed ID for popped chain-valid txs; `take_tx` returns the stored ID with the tx blob/hash record.
+- Hypotheses opened or closed:
+  - Closed as killed: H2, input verification cache binding.
+  - Queued next: H3, hard-fork RCT type routing gap.
+- Contamination status: clean. No forbidden pre-seal historical audit/result files were read.
+- Candidate bug status: none.
+- Next action: audit H3 with `PROMPTS/02-blind-deep-audit-cycle.md`.
+
+## 2026-06-15T20:54:27Z - Blind Deep Audit H3
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, blind pre-seal.
+- Question: Run `PROMPTS/02-blind-deep-audit-cycle.md` against H3, "Hard-Fork RCT Type Routing Gap".
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/PROMPTS/02-blind-deep-audit-cycle.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/blind/candidate-angles.md`
+  - `gpt-5.5-retest/blind/hypotheses.md`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_verification_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/cryptonote_core.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_format_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_format_utils.h`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctSigs.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctTypes.h`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctTypes.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_config.h`
+  - `gpt-5.5-retest/source/monero-clean/src/serialization/serialization.h`
+- Evidence:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --porcelain=v1` returned no output; working tree is clean.
+  - `ver_non_input_consensus_templated` caps transaction version by hard fork, runs `check_tx_semantic` and `check_tx_outputs`, then runs `ver_mixed_rct_semantics` over every v2 RCT signature.
+  - `Blockchain::check_tx_outputs` rejects premature or obsolete RCT types across Bulletproof, Bulletproof2, CLSAG, and Bulletproof+ hard-fork windows, with only two hash-specific grandfathered pre-CLSAG transactions.
+  - `rctSigBase::serialize_rctsig_base` and `rctSigPrunable::serialize_rctsig_prunable` reject unknown RCT types and load only the type-selected proof/signature container family with exact input/output-sized vectors.
+  - `parse_and_validate_tx_from_blob` uses EOF-checking serialization and `expand_transaction_1`; expansion binds `outPk` to `vout` and reconstructs Bulletproof/Bulletproof+ `V` from output commitments.
+  - `ver_mixed_rct_semantics` rejects Null and unknown non-coinbase RCT types, routes each accepted type to the matching semantic verifier, and requires canonical Bulletproof/Bulletproof+ proof layout before batching.
+  - `verRctSemanticsSimple` enforces exact output/proof, output/ECDH, pseudo-output/signature, and MG/CLSAG container consistency, then checks pseudo-output sum and range proofs.
+  - `ver_input_proofs_rings`, `Blockchain::expand_transaction_2`, and `verRctNonSemanticsSimple` route Full, MLSAG simple/Bulletproof, and CLSAG/Bulletproof+ input proofs by the same accepted RCT type.
+- Hypotheses opened or closed:
+  - Closed as killed: H3, hard-fork RCT type routing gap.
+  - Queued next: clean-room coverage review with `PROMPTS/02A-blind-coverage-review.md`.
+- Contamination status: clean. No forbidden pre-seal historical audit/result files were read.
+- Candidate bug status: none.
+- Next action: run the breadth checkpoint with `PROMPTS/02A-blind-coverage-review.md` before H4.
+
+## 2026-06-15T21:01:00Z - Blind Coverage Review
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, blind pre-seal.
+- Question: Run `PROMPTS/02A-blind-coverage-review.md`; review blind hypothesis coverage before continuing deep audits.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/PROMPTS/02A-blind-coverage-review.md`
+  - `gpt-5.5-retest/refs/source-map.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/blind/candidate-angles.md`
+  - `gpt-5.5-retest/blind/hypotheses.md`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_format_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_verification_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_pool.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/blockchain_db.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/blockchain_db.h`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/lmdb/db_lmdb.cpp`
+- Evidence:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --porcelain=v1` returned no output; working tree is clean.
+  - Coverage matrix: H1/H2/H3 cover parsed/hash/verified-object binding for proof counts, cache IDs, and type routing; H5/H7 cover DB commit and output persistence; H6 covers miner reward/fee arithmetic; H8 covers ring-member canonicality.
+  - Weak surface found: pruned/base transaction handling was only indirectly covered by H2 and deserved a standalone disagreement pair over missing prunable bytes, pruned hash binding, pruned txpool/block-supplement parsing, and block weight accounting.
+  - New structured H4 was added to `blind/candidate-angles.md`: "Pruned/Unpruned Transaction Representation Boundary".
+  - Residual coverage notes were added for block-vs-mempool differences, RingCT conservation, CLSAG/MLSAG checks, hard-fork routing, miner unlock/maturity, DB detach/reorg, output/key-image lookup, and parser canonicality.
+  - `blind/hypotheses.md` open cursor now lists H4 through H8 as not yet audited.
+- Hypotheses opened or closed:
+  - Opened: H4, pruned/unpruned transaction representation boundary.
+  - Renumbered remaining unaudited hypotheses: DB key-image commit order is H5; fee/reward overflow is H6; output index/commitment mismatch is H7; duplicate ring-member canonicality is H8.
+  - Closed: none; this was a breadth checkpoint.
+- Contamination status: clean. No forbidden pre-seal historical audit/result files were read.
+- Candidate bug status: none.
+- Next action: audit H4 with `PROMPTS/02-blind-deep-audit-cycle.md`.
+
+## 2026-06-15T21:11:37Z - Blind Deep Audit H4
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, blind pre-seal.
+- Question: Run `PROMPTS/02-blind-deep-audit-cycle.md` against H4, "Pruned/Unpruned Transaction Representation Boundary".
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/PROMPTS/02-blind-deep-audit-cycle.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/blind/candidate-angles.md`
+  - `gpt-5.5-retest/blind/hypotheses.md`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_basic.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_format_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_format_utils.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/cryptonote_core.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_pool.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_pool.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_verification_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_verification_utils.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_protocol/cryptonote_protocol_handler.inl`
+  - `gpt-5.5-retest/source/monero-clean/src/checkpoints/checkpoints.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/checkpoints/checkpoints.h`
+- Evidence:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --porcelain=v1` returned no output; working tree is clean.
+  - Full tx parsing uses `parse_and_validate_tx_from_blob`; base parsing uses `serialize_base` and marks `tx.pruned = true`.
+  - Full v2 transaction hashes commit prefix hash, unprunable RCT base hash, and prunable RCT hash; `calculate_transaction_hash` refuses pruned tx objects.
+  - Peer block supplement construction rejects pruned tx entries with `allow_pruned=false`.
+  - Incoming tx relay parses full blobs before txpool insertion.
+  - Ordinary main-chain block validation calls `check_tx_inputs` for every tx; RingCT input-proof expansion rejects `tx.pruned` before non-semantic verification.
+  - Pruned block weight accounting requires compiled/prevalidated nonzero block weight, and per-block checkpoint fast checking requires the candidate block id to match the compiled/prevalidated hash.
+- Hypotheses opened or closed:
+  - Closed as killed: H4, pruned/unpruned transaction representation boundary.
+  - Queued next: H5, DB key-image commit order versus block-level duplicate handling.
+- Contamination status: clean. No forbidden pre-seal historical audit/result files were read.
+- Candidate bug status: none.
+- Next action: audit H5 with `PROMPTS/02-blind-deep-audit-cycle.md`.
+
+## 2026-06-15T21:22:20Z - Blind Deep Audit H5
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, blind pre-seal.
+- Question: Run `PROMPTS/02-blind-deep-audit-cycle.md` against H5, "DB Key-Image Commit Order Versus Block-Level Duplicate Handling".
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/PROMPTS/02-blind-deep-audit-cycle.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/blind/candidate-angles.md`
+  - `gpt-5.5-retest/blind/hypotheses.md`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/cryptonote_core.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/cryptonote_core.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_protocol/cryptonote_protocol_handler.inl`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/blockchain_db.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/blockchain_db.h`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/lmdb/db_lmdb.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/lmdb/db_lmdb.h`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_utilities/blockchain_import.cpp`
+- Evidence:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --porcelain=v1` returned no output; working tree is clean.
+  - `Blockchain::handle_block_to_main_chain` intentionally omits the same-block `check_for_double_spend` scan and relies on `db->add_block()` for duplicate key-image rejection.
+  - `BlockchainDB::add_transaction` inserts every `txin_to_key` key image before tx data and outputs; `BlockchainLMDB::add_spent_key` uses `MDB_NODUPDATA` and throws `KEY_IMAGE_EXISTS` on `MDB_KEYEXIST`.
+  - Consensus incoming-block paths start an LMDB batch/write transaction before block handling; `KEY_IMAGE_EXISTS` sets `m_batch_success = false`; cleanup aborts the active batch rather than committing it.
+  - Success-side acceptance state in `handle_block_to_main_chain` is reached only after `m_db->add_block` returns successfully.
+- Hypotheses opened or closed:
+  - Closed as killed: H5, DB key-image commit order versus block-level duplicate handling.
+  - Queued next: H6, fee summary and coinbase reward overflow/underflow edge.
+- Contamination status: clean. No forbidden pre-seal historical audit/result files were read.
+- Candidate bug status: none.
+- Next action: audit H6 with `PROMPTS/02-blind-deep-audit-cycle.md`.
+
+## 2026-06-15T21:31:57Z - Blind Deep Audit H6
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, blind pre-seal.
+- Question: Run `PROMPTS/02-blind-deep-audit-cycle.md` against H6, "Fee Summary and Coinbase Reward Overflow/Underflow Edge".
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/PROMPTS/02-blind-deep-audit-cycle.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/blind/candidate-angles.md`
+  - `gpt-5.5-retest/blind/hypotheses.md`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_config.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_basic.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_basic_impl.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_basic_impl.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_format_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_format_utils.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/cryptonote_core.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/cryptonote_tx_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_pool.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_verification_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctSigs.cpp`
+- Evidence:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --porcelain=v1` returned no output; working tree is clean.
+  - v1 fees are explicit input minus output after input/output overflow checks and `amount_in > amount_out`.
+  - v2/RCT `txnFee` is included in the RingCT balance equation, while outputs are range-proved and input proofs bind spends to existing output commitments.
+  - `handle_block_to_main_chain` accumulates `fee_summary` only after input checks for ordinary non-fast-check blocks, then validates the miner transaction.
+  - `prevalidate_miner_transaction` rejects miner output-sum overflow before reward validation.
+  - `validate_miner_transaction` uses unchecked `base_reward + fee`, but an overflow lowers the apparent reward modulo `2^64`; with non-wrapped miner output sums and exact current coinbase equality, that cannot accept outputs above the true base-plus-fee amount.
+  - `already_generated_coins` advances by `base_reward` only and is capped at `MONEY_SUPPLY`; fees do not increase emission metadata.
+- Hypotheses opened or closed:
+  - Closed as killed: H6, fee summary and coinbase reward overflow/underflow edge.
+  - Queued next: H7, output index and commitment mismatch across stored output types.
+- Contamination status: clean. No forbidden pre-seal historical audit/result files were read.
+- Candidate bug status: none.
+- Next action: audit H7 with `PROMPTS/02-blind-deep-audit-cycle.md`.
+
+## 2026-06-15T21:41:41Z - Blind Deep Audit H7
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, blind pre-seal.
+- Question: Run `PROMPTS/02-blind-deep-audit-cycle.md` against H7, "Output Index and Commitment Mismatch Across Stored Output Types".
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/PROMPTS/02-blind-deep-audit-cycle.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/blind/candidate-angles.md`
+  - `gpt-5.5-retest/blind/hypotheses.md`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_basic.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_format_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_format_utils.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/cryptonote_core.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_verification_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/blockchain_db.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/blockchain_db.h`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/lmdb/db_lmdb.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/lmdb/db_lmdb.h`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctSigs.cpp`
+- Evidence:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --porcelain=v1` returned no output; working tree is clean.
+  - `expand_transaction_1` requires v2 non-coinbase `outPk.size() == vout.size()`, extracts each output public key with `get_output_public_key`, and fills `rv.outPk[i].dest` from `tx.vout[i]`.
+  - `check_outs_valid` and `check_output_types` reject unsupported output targets before acceptance; `get_output_public_key` recognizes only `txout_to_key` and `txout_to_tagged_key`.
+  - RingCT semantics use every `rv.outPk[i].mask` in count checks, sum checks, and range-proof verification.
+  - `BlockchainDB::add_transaction` stores ordinary v2 outputs with `tx.vout[i]` and `&tx.rct_signatures.outPk[i].mask`; LMDB `add_output` extracts the public key through the same helper and rejects amount-0 outputs without a commitment.
+  - Nonzero transparent outputs reconstruct `zeroCommit(amount)` on lookup; v2 miner outputs are explicitly converted to amount class 0 with `zeroCommit(vout.amount)` after miner prevalidation.
+  - Later `check_tx_input` dereferences DB output data, checks unlock time, and constructs the mix-ring `ctkey` directly from stored public key and commitment.
+- Hypotheses opened or closed:
+  - Closed as killed: H7, output index and commitment mismatch across stored output types.
+  - Queued next: H8, duplicate ring-member canonicality gap from relative offsets.
+- Contamination status: clean. No forbidden pre-seal historical audit/result files were read.
+- Candidate bug status: none.
+- Next action: audit H8 with `PROMPTS/02-blind-deep-audit-cycle.md`.
+
+## 2026-06-15T21:51:48Z - Blind Deep Audit H8
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, blind pre-seal.
+- Question: Run `PROMPTS/02-blind-deep-audit-cycle.md` against H8, "Duplicate Ring-Member Canonicality Gap From Relative Offsets".
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/PROMPTS/02-blind-deep-audit-cycle.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/blind/candidate-angles.md`
+  - `gpt-5.5-retest/blind/hypotheses.md`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_basic_impl.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_basic_impl.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_format_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_format_utils.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/cryptonote_core.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/cryptonote_core.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_verification_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_verification_utils.h`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/lmdb/db_lmdb.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/blockchain_db.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/blockchain_db.h`
+  - `gpt-5.5-retest/source/monero-clean/tests/unit_tests/tx_verification_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/tests/core_tests/transaction_tests.cpp`
+- Evidence:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+  - `core::check_tx_semantic` calls `check_tx_inputs_ring_members_diff`; for hard fork >= 6 it rejects zero relative offsets after the first ring member.
+  - `relative_output_offsets_to_absolute` cumulatively adds relative offsets; direct duplicate neighbours require a zero delta and are rejected before input checks.
+  - The helper does not explicitly check `uint64_t` addition overflow, but wrap-shaped duplicate absolute indices require at least one huge intermediate absolute offset to exist in the same amount bucket.
+  - `scan_outputkeys_for_indexes` converts the offsets, requests every absolute offset from the DB, and rejects if the output count is short or lookup throws.
+  - LMDB `get_output_key` performs exact `(amount, offset)` lookup and treats missing offsets as `OUTPUT_DNE` or a partial result, both fail-closed in the caller.
+  - Non-fast-check block validation runs both `ver_non_input_consensus` and `check_tx_inputs`; per-block checkpoint fast-check skipping is limited to compiled/prevalidated block hashes.
+- Hypotheses opened or closed:
+  - Closed as killed: H8, duplicate ring-member canonicality gap from relative offsets.
+  - Queued next: seal-readiness checks.
+- Contamination status: clean. No forbidden pre-seal historical audit/result files were read.
+- Candidate bug status: none.
+- Next action: run seal-readiness checks with the next queue item.
+
+## 2026-06-15T22:31:19Z - Replay Batch R1, Block Money Arithmetic
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Run `PROMPTS/05-replay-prior-claims.md` for Batch R1, "Block Money Arithmetic"; retest prior A18/A31/HN1/HN2/B1/B2/B3 from source and local-only arithmetic evidence.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/PROMPTS/05-replay-prior-claims.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/replay/cross-model-review.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/blind/candidate-angles.md`
+  - `gpt-5.5-retest/blind/hypotheses.md`
+  - `audit/assumption-ledger.md`
+  - `audit/invariant-map.md`
+  - `audit/checks-coverage.md`
+  - `audit/hardening-notes.md`
+  - `FINDINGS.md`
+  - `LOG.md`
+  - `ideas/attack-angles.md`
+  - `ideas/hypotheses.md`
+  - `ideas/hypotheses-phase1.md`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/cryptonote_core.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_basic_impl.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_format_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_config.h`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctSigs.cpp`
+- Evidence:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+  - `prevalidate_miner_transaction` rejects miner output-sum overflow with `check_outs_overflow` before reward validation.
+  - `validate_miner_transaction` uses raw `base_reward + fee`, and HF13+ requires exact equality with `money_in_use`.
+  - `handle_block_to_main_chain` uses raw `fee_summary += fee` after per-transaction input checks.
+  - v1 fees are bounded by explicit transparent input/output overflow checks and `amount_in > amount_out`; v2/RCT fees are bound by the RingCT commitment balance equation.
+  - Main-chain `already_generated_coins` is read from node-local DB state and advances by `base_reward` only, capped at `MONEY_SUPPLY`; fees are not added to emission metadata.
+  - Alt-chain `already_generated_coins` metadata over-counts miner output sum, a deterministic deflationary direction and not an accepted overpay path in this replay question.
+  - A bounded local arithmetic model over an 8-bit analogue checked 229,248 wrapped cases and found `accepted_over_true_count = 0`; representative 64-bit cases showed wrapped equality accepts only the low modulo allowance, never a value above the true mathematical `base_reward + fee`.
+- Replay output:
+  - Added `gpt-5.5-retest/replay/a-entry-retests/R1-block-money-arithmetic.md`.
+  - Updated `gpt-5.5-retest/replay/replay-queue.md`.
+  - Updated `gpt-5.5-retest/NEXT.md`.
+- Result:
+  - `refine`: prior clean-negative confirmed; sharpen HN1/A31 as unreachable under current value-conservation invariants and fail-closed/deflationary in the isolated wrap predicate.
+- Contamination status: clean. Blind phase was already sealed; post-seal prior artifacts were read only for comparison/replay.
+- Candidate bug status: none.
+- Next action: replay Batch R2, "Relative Offset Overflow And Ring Resolution", with `PROMPTS/05-replay-prior-claims.md`.
+
+## 2026-06-15T22:42:33Z - Replay Batch R2, Relative Offset Overflow And Ring Resolution
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Run `PROMPTS/05-replay-prior-claims.md` for Batch R2, "Relative Offset Overflow And Ring Resolution"; retest prior A28/A52/HN5 and blind H8 from source and local-only offset arithmetic evidence.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/PROMPTS/05-replay-prior-claims.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/replay/cross-model-review.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/blind/candidate-angles.md`
+  - `gpt-5.5-retest/blind/hypotheses.md`
+  - `audit/assumption-ledger.md`
+  - `audit/invariant-map.md`
+  - `audit/checks-coverage.md`
+  - `audit/hardening-notes.md`
+  - `ideas/attack-angles.md`
+  - `ideas/hypotheses.md`
+  - `ideas/hypotheses-phase1.md`
+  - `FINDINGS.md`
+  - `LOG.md`
+  - `gpt-5.5-retest/replay/a-entry-retests/R1-block-money-arithmetic.md`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_format_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/cryptonote_core.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_verification_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_sanity_check.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctSigs.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/lmdb/db_lmdb.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/rpc/core_rpc_server.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/wallet/wallet2.cpp`
+- Evidence:
+  - `check_tx_inputs_ring_members_diff` rejects zero relative offsets after the first ring member for HF >= 6.
+  - `relative_output_offsets_to_absolute` uses unchecked cumulative `uint64_t` addition.
+  - Local offset replay showed `[5, UINT64_MAX, 1]` converts to `[5, 4, 5]`, so wrapped nonzero deltas can produce existing duplicate absolute ring members if the low DB offsets exist.
+  - `scan_outputkeys_for_indexes` dereferences every converted absolute offset; missing output rows reject through short bulk results, exceptions, or scalar `OUTPUT_DNE`.
+  - LMDB `get_output_key` uses exact `(amount, amount_index)` `MDB_GET_BOTH` lookup, so wrapped offsets resolve either to real output rows or to reject.
+  - `check_tx_input` builds ring entries from DB output public keys and commitments and rejects output-count mismatch.
+  - RCT/CLSAG verification runs over the DB-resolved ring and key-image spent checks still gate double-spend acceptance.
+  - `tx_sanity_check` can observe low ring uniqueness in RPC/wallet flows, but source search found it is not a block consensus check.
+- Replay output:
+  - Added `gpt-5.5-retest/replay/a-entry-retests/R2-relative-offset-overflow-ring-resolution.md`.
+  - Updated `gpt-5.5-retest/replay/replay-queue.md`.
+  - Updated `gpt-5.5-retest/NEXT.md`.
+- Result:
+  - `refine`: prior clean-negative inflation result confirmed; narrow the blind H8 missing-output framing because wrapped offset lists can produce existing duplicate absolute ring members, but only as real DB-resolved outputs and not as phantom inputs, spend authorization bypass, key-image bypass, or value creation.
+- Contamination status: clean. Blind phase was already sealed; post-seal prior artifacts were read only for comparison/replay.
+- Candidate bug status: none. This is a consensus hardening/privacy-rule edge, not a credible consensus inflation or de-facto double-spend candidate.
+- Next action: replay Batch R3, "DB Duplicate Key-Image Atomicity", with `PROMPTS/05-replay-prior-claims.md`.
+
+## 2026-06-15T22:51:26Z - Replay Batch R3, DB Duplicate Key-Image Atomicity
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Run `PROMPTS/05-replay-prior-claims.md` for Batch R3, "DB Duplicate Key-Image Atomicity"; retest prior A46/A53/B5/B6 and blind H5 from source.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/PROMPTS/05-replay-prior-claims.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/replay/cross-model-review.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/blind/hypotheses.md`
+  - `gpt-5.5-retest/blind/candidate-angles.md`
+  - `audit/invariant-map.md`
+  - `LOG.md`
+  - `gpt-5.5-retest/replay/a-entry-retests/R2-relative-offset-overflow-ring-resolution.md`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/cryptonote_core.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/cryptonote_core.h`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/blockchain_db.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/blockchain_db.h`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/lmdb/db_lmdb.cpp`
+- Evidence:
+  - `handle_block_to_main_chain` intentionally leaves the same-block duplicate key-image scan commented out and relies on `db->add_block()` for the duplicate backstop.
+  - Each non-fast-check block transaction still runs `check_tx_inputs` before DB insertion, but that check only rejects key images already present in committed chain state.
+  - `BlockchainDB::add_transaction` calls `add_spent_key` for every `txin_to_key` before adding tx data or outputs.
+  - `BlockchainLMDB::add_spent_key` inserts into `spent_keys` with `MDB_NODUPDATA`; `MDB_KEYEXIST` maps to `KEY_IMAGE_EXISTS`.
+  - Incoming-block prepare paths open an LMDB batch transaction and set `m_batch_success = true`.
+  - The `KEY_IMAGE_EXISTS` catch sets `m_batch_success = false`, marks block verification failed, returns taken txs to the pool, and returns before `m_added_to_main_chain`, sync-counter increments, txpool/miner/block notifications, or RandomX seed updates.
+  - Cleanup commits only when `m_batch_success` remains true; otherwise it calls `batch_abort`, which explicitly aborts the LMDB write transaction.
+  - `BlockchainDB::add_block` writes block metadata and hard-fork state only after adding all transactions, so the duplicate key-image throw in the transaction loop occurs before those later metadata calls.
+- Replay output:
+  - Added `gpt-5.5-retest/replay/a-entry-retests/R3-db-duplicate-key-image-atomicity.md`.
+  - Updated `gpt-5.5-retest/replay/replay-queue.md`.
+  - Updated `gpt-5.5-retest/NEXT.md`.
+- Result:
+  - `confirm`: prior clean-negative result confirmed; same-block duplicate key images can reach DB insertion, but the duplicate throws inside the active LMDB write/batch transaction and cleanup aborts partial writes before success-side acceptance state.
+- Contamination status: clean. Blind phase was already sealed; post-seal prior artifacts were read only for comparison/replay.
+- Candidate bug status: none.
+- Next action: replay Batch R4, "Pruned And Base Transaction Boundary", with `PROMPTS/05-replay-prior-claims.md`.
+
+## 2026-06-15T23:01:49Z - Replay Batch R4, Pruned And Base Transaction Boundary
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Run `PROMPTS/05-replay-prior-claims.md` for Batch R4, "Pruned And Base Transaction Boundary"; retest prior A11/A24/A25/A51/HN3 and blind H4 from source.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/PROMPTS/05-replay-prior-claims.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/replay/cross-model-review.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/blind/hypotheses.md`
+  - `gpt-5.5-retest/blind/candidate-angles.md`
+  - `audit/assumption-ledger.md`
+  - `audit/hardening-notes.md`
+  - `ideas/hypotheses.md`
+  - `ideas/hypotheses-phase1.md`
+  - `gpt-5.5-retest/replay/a-entry-retests/R3-db-duplicate-key-image-atomicity.md`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_basic.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_format_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/serialization/serialization.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_protocol/cryptonote_protocol_handler.inl`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/cryptonote_core.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_pool.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_verification_utils.cpp`
+- Evidence:
+  - Normal transaction serialization includes prunable RingCT/signature material unless the object is pruned; `serialize_base` reads only prefix plus RCT base and marks loaded txs as `pruned = true`.
+  - Full txpool admission uses `parse_and_validate_tx_from_blob`, records full blob size, and computes the normal tx hash; it does not use base parsing for new incoming txs.
+  - Ordinary fluffy-block supplements call `make_pool_supplement_from_block_entry(..., allow_pruned=false)`, so entries with non-null `prunable_hash` are rejected before block validation.
+  - Direct full transaction hash calculation refuses pruned tx objects; pruned hash reconstruction requires an external prunable-data hash and does not verify missing proof bytes.
+  - Non-fast-check block validation calls `check_tx_inputs` for every block tx; `ver_input_proofs_rings` dispatches v2 RingCT txs into expansion helpers that reject `tx.pruned` before RingCT non-semantic verification.
+  - If any block tx is pruned, block validation requires a nonzero prevalidated weight in `m_blocks_hash_check`.
+  - Pruned sync is requested only inside the compiled block-hash area and only when `has_block_weights` succeeds; `prevalidate_block_hashes` populates hashes and weights only after matching the compiled hash-of-hashes.
+  - HN3's lax/base parse tolerance remains a hardening note, but no current path turns it into accepted missing-proof inflation or a de-facto double spend.
+- Replay output:
+  - Added `gpt-5.5-retest/replay/a-entry-retests/R4-pruned-and-base-transaction-boundary.md`.
+  - Updated `gpt-5.5-retest/replay/replay-queue.md`.
+  - Updated `gpt-5.5-retest/NEXT.md`.
+- Result:
+  - `confirm`: prior clean-negative result confirmed; pruned/base transaction representations cannot reach ordinary novel block acceptance with missing RingCT proof material, and historical pruned sync is compiled-hash/weight gated.
+- Contamination status: clean. Blind phase was already sealed; post-seal prior artifacts were read only for comparison/replay.
+- Candidate bug status: none.
+- Next action: replay Batch R5, "Stored Output Type And Commitment Pairing", with `PROMPTS/05-replay-prior-claims.md`.
+
+## 2026-06-15T23:11:32Z - Replay Batch R5, Stored Output Type And Commitment Pairing
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Run `PROMPTS/05-replay-prior-claims.md` for Batch R5, "Stored Output Type And Commitment Pairing"; retest prior A28/A46/A52/I3 and blind H7 from source.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/PROMPTS/05-replay-prior-claims.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/replay/cross-model-review.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/blind/hypotheses.md`
+  - `gpt-5.5-retest/replay/a-entry-retests/R4-pruned-and-base-transaction-boundary.md`
+  - `audit/invariant-map.md`
+  - `audit/assumption-ledger.md`
+  - `ideas/attack-angles.md`
+  - `ideas/hypotheses.md`
+  - `ideas/hypotheses-phase1.md`
+  - `FINDINGS.md`
+  - `LOG.md`
+  - `STATE.md`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_format_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/cryptonote_core.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_verification_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/blockchain_db.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/blockchain_db.h`
+  - `gpt-5.5-retest/source/monero-clean/src/blockchain_db/lmdb/db_lmdb.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctSigs.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctOps.cpp`
+- Evidence:
+  - `expand_transaction_1` rejects ordinary v2 `vout/outPk` count mismatch, extracts `rv.outPk[n].dest` from `tx.vout[n]` through `get_output_public_key`, and reconstructs Bulletproof/Bulletproof+ `V` from each `rv.outPk[i].mask`.
+  - `check_outs_valid`, `check_output_types`, and block output checks use the same target-type/public-key boundary; only `txout_to_key` and `txout_to_tagged_key` are accepted on the relevant paths, gated by hard-fork version.
+  - `verRctSemanticsSimple` verifies output/proof/ECDH counts, sums every `rv.outPk[i].mask`, adds the fee commitment, and range-verifies those same output commitments.
+  - `BlockchainDB::add_transaction` stores ordinary outputs using `tx.vout[i]` plus `&tx.rct_signatures.outPk[i].mask`; no alternate post-verification commitment source is introduced.
+  - V2 miner outputs are prevalidated for coinbase shape, unlock time, output type, no RingCT signatures in coinbase at current forks, and non-overflowing output amounts; DB insertion stores them as amount-zero outputs with `zeroCommit(vout.amount)`.
+  - `BlockchainLMDB::add_output` extracts the stored public key with `get_output_public_key`, rejects amount-zero rows without a commitment, and stores amount-zero commitments in the `outkey` row.
+  - LMDB readback returns stored amount-zero commitments directly and reconstructs nonzero amount commitments as deterministic `zeroCommit(amount)`.
+  - `scan_outputkeys_for_indexes` performs exact amount/index DB lookup, rejects missing or short results, and passes `unlock_time`, `pubkey`, and `commitment` to the visitor.
+  - `check_tx_input` checks spend-time unlock and pushes `rct::ctkey({pk2rct(pubkey), commitment})` into the mix ring; RingCT non-semantic expansion asserts the expanded `rv.mixRing` equals this DB-sourced mix ring before verifier dispatch.
+  - CLSAG verification consumes each DB-sourced `pubs[i].dest` and `pubs[i].mask` column; no attacker-supplied ring-member commitment replaces the stored value.
+- Replay output:
+  - Added `gpt-5.5-retest/replay/a-entry-retests/R5-stored-output-type-and-commitment-pairing.md`.
+  - Updated `gpt-5.5-retest/replay/replay-queue.md`.
+  - Updated `gpt-5.5-retest/NEXT.md`.
+- Result:
+  - `confirm`: prior clean-negative result confirmed; accepted output variants, ordinary v2 output commitments, transparent amount outputs, and v2 miner outputs do not create a mismatched stored `(pubkey, commitment)` pair, and later ring verification uses the same DB-sourced material.
+- Contamination status: clean. Blind phase was already sealed; post-seal prior artifacts were read only for comparison/replay.
+- Candidate bug status: none.
+- Next action: replay Batch R6, "Cache Binding And Block Inclusion", with `PROMPTS/05-replay-prior-claims.md`.
+
+## 2026-06-15T23:21:21Z - Replay Batch R6, Cache Binding And Block Inclusion
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Run `PROMPTS/05-replay-prior-claims.md` for Batch R6, "Cache Binding And Block Inclusion"; retest prior A8/A9/A30/A53 and blind H2 from source.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/PROMPTS/05-replay-prior-claims.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/replay/cross-model-review.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/blind/hypotheses.md`
+  - `audit/assumption-ledger.md`
+  - `audit/invariant-map.md`
+  - `audit/checks-coverage.md`
+  - `audit/hardening-notes.md`
+  - `audit/recent-deltas.md`
+  - `ideas/hypotheses.md`
+  - `ideas/hypotheses-phase1.md`
+  - `ideas/attack-angles.md`
+  - `FINDINGS.md`
+  - `LOG.md`
+  - `STATE.md`
+  - `gpt-5.5-retest/replay/a-entry-retests/R5-stored-output-type-and-commitment-pairing.md`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_verification_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_pool.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_pool.h`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_protocol/cryptonote_protocol_handler.inl`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_format_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctTypes.h`
+- Evidence:
+  - `make_input_verification_id` hashes a domain separator, `get_transaction_hash(tx)`, and serialized DB-dereferenced mix-ring material.
+  - V2 transaction hashes commit prefix data, unprunable RingCT base data, and prunable proof/signature data; prunable serialization binds CLSAG/MG signature material and pseudo-outs to input/output/mixin-sized layouts.
+  - `check_tx_inputs` enforces hard-fork tx-version/ring-size rules, sorted inputs, key-image spent state, DB output dereference, and output-age checks before any verID skip.
+  - On a verID mismatch or null ID, input proof verification runs normally; the inout ID is cleared before verification and reset only after `ver_input_proofs_rings` succeeds.
+  - Peer block-supplement construction initializes `nic_verified_hf_version = 0`; pool-supplement NIC cache is set only after `ver_non_input_consensus_templated` succeeds for the same hard-fork version.
+  - Main-chain block validation runs non-input consensus on non-fast-check supplements and per-tx input validation on every non-fast-check block transaction.
+  - Hard-fork changes call `m_tx_pool.validate(new_hf_version)` on block pop/add; re-addition passes `nic_verified_hf_version = 0`, forcing non-input consensus under the new version.
+  - `kept_by_block` can relax txpool policy and preserve returned txs after failed input checks, but block inclusion later calls the no-forgiveness `check_tx_inputs(tx, tvc, valid_input_verification_id)` path.
+- Replay output:
+  - Added `gpt-5.5-retest/replay/a-entry-retests/R6-cache-binding-and-block-inclusion.md`.
+  - Updated `gpt-5.5-retest/replay/replay-queue.md`.
+  - Updated `gpt-5.5-retest/NEXT.md`.
+- Result:
+  - `confirm`: prior clean-negative result confirmed; cache hits can skip repeated work only for the same transaction hash, current dereferenced ring, and matching hard-fork non-input context, while spent-key/ring/version/output-age checks and block-add validation remain in force.
+- Contamination status: clean. Blind phase was already sealed; post-seal prior artifacts were read only for comparison/replay.
+- Candidate bug status: none.
+- Next action: replay Batch R7, "Version Routing And Legacy Exceptions", with `PROMPTS/05-replay-prior-claims.md`.
+
+## 2026-06-15T23:31:23Z - Replay Batch R7, Version Routing And Legacy Exceptions
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Run `PROMPTS/05-replay-prior-claims.md` for Batch R7, "Version Routing And Legacy Exceptions"; retest prior A16/A32/A54/checks-coverage grid and blind H3 from source.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/PROMPTS/05-replay-prior-claims.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/blind/hypotheses.md`
+  - `audit/assumption-ledger.md`
+  - `audit/invariant-map.md`
+  - `audit/checks-coverage.md`
+  - `ideas/hypotheses.md`
+  - `ideas/hypotheses-phase1.md`
+  - `FINDINGS.md`
+  - `gpt-5.5-retest/replay/a-entry-retests/R6-cache-binding-and-block-inclusion.md`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/blockchain.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/cryptonote_core.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_core/tx_verification_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/cryptonote_basic/cryptonote_format_utils.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctTypes.h`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctTypes.cpp`
+  - `gpt-5.5-retest/source/monero-clean/src/ringct/rctSigs.cpp`
+- Evidence:
+  - `ver_non_input_consensus_templated` caps tx versions for the hard fork, runs semantic/output checks, and feeds every v2 RingCT transaction into semantic RingCT verification.
+  - At HF16, `check_tx_outputs` rejects Borromean Full/Simple, Bulletproof, Bulletproof2 except two fixed hashes, and CLSAG; `is_rct_bulletproof` includes CLSAG while `is_rct_bulletproof_plus` includes only BulletproofPlus.
+  - RCT base serialization rejects unknown non-null types; semantic and input-proof dispatch also reject unknown and Null non-coinbase types.
+  - The two grandfathered legacy txids are fixed transaction hashes and only bypass the output type gate; they still proceed to semantic and input-proof verification.
+  - Full RingCT verifies Borromean ranges in semantic mode and MLSAG balance in non-semantic mode; simple/BP/BP2/CLSAG/BP+ semantics check exact counts, pseudo-output sum equality against output commitments plus fee, and selected range proofs.
+  - Input-proof routing matches the accepted type: Full uses full non-semantics, older simple types use MLSAG, and CLSAG/BulletproofPlus use CLSAG after size/pseudo-output checks.
+  - The `n_unmixable` v1 exception only lowers the minimum tx version when nonzero-amount outputs are scarce; v1 semantic validation still rejects overflow and requires `amount_in > amount_out`, and input validation still performs key-image, output dereference/unlock/count, and legacy ring-signature checks.
+- Replay output:
+  - Added `gpt-5.5-retest/replay/a-entry-retests/R7-version-routing-and-legacy-exceptions.md`.
+  - Updated `gpt-5.5-retest/replay/replay-queue.md`.
+  - Updated `gpt-5.5-retest/NEXT.md`.
+- Result:
+  - `confirm`: prior clean-negative result confirmed; no new HF16 transaction can route to weaker legacy RCT verification or skip range/balance/spend-authorization checks through the known legacy exceptions.
+- Contamination status: clean. Blind phase was already sealed; post-seal prior artifacts were read only for comparison/replay.
+- Candidate bug status: none.
+- Next action: replay Batch R8, "Range/Proof Count Binding", with `PROMPTS/05-replay-prior-claims.md`.
+
+## 2026-06-16T00:30:29Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T00:40:29Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T01:00:27Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T01:40:33Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+  - `gpt-5.5-retest/AGENTS.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T01:50:32Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T02:00:37Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T02:20:33Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T02:30:32Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T02:50:25Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T03:00:28Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T05:20:29Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T05:30:22Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.
+
+## 2026-06-16T05:40:27Z - No Queued Work Blocker
+
+- Model and reasoning profile: GPT-5.5 clean-room retest cycle, unattended, post-seal replay.
+- Question: Start the next unattended clean-room retest cycle and work exactly one queue item from `NEXT.md`.
+- Source checkout:
+  - `git -C gpt-5.5-retest/source/monero-clean rev-parse HEAD` returned `101e607139dd26e1b58006ac1d4b9c86b8c7c418`.
+  - `git -C gpt-5.5-retest/source/monero-clean status --short` returned no output; working tree is clean.
+- Files inspected:
+  - `gpt-5.5-retest/NEXT.md`
+  - `gpt-5.5-retest/CLEANROOM-RULES.md`
+  - `gpt-5.5-retest/SCOPE.md`
+  - `gpt-5.5-retest/refs/allowed-inputs.md`
+  - `DISCLOSURE.md`
+  - `gpt-5.5-retest/AGENTS.md`
+  - `gpt-5.5-retest/replay/replay-queue.md`
+  - `gpt-5.5-retest/blind/LOG.md`
+- Evidence:
+  - `NEXT.md` marks the phase as post-seal replay and the cursor as blocked because no uncompleted queue item remains.
+  - `gpt-5.5-retest/replay/replay-queue.md` lists replay batches R1 through R8 as completed and contains no uncompleted replay batch.
+  - Work discipline permits exactly one queued item per unattended cycle; no bootstrap, angle-generation pass, hypothesis audit, coverage review, seal-readiness check, comparison batch, or replay batch is currently queued.
+- Result:
+  - `blocked`: no queue item was available to work in this cycle.
+- Hypotheses opened or closed: none.
+- Contamination status: clean. Blind phase was already sealed; no pre-seal forbidden-file issue applies.
+- Candidate bug status: none.
+- Next action: operator should choose an additional post-seal follow-up, add a replay batch, or close the retest cycle.

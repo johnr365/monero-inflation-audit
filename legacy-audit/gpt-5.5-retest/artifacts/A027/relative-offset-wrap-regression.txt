@@ -1,0 +1,8 @@
+case rel abs semantic_ok db_ok duplicate_abs verdict
+direct_duplicate_zero_delta [5, 0] [5, 5] False True True reject_semantic_zero_delta
+wrap_duplicate_existing_low [5, 18446744073709551615, 1] [5, 4, 5] True True True reaches_proof_with_real_outputs
+wrap_nonduplicate_existing_low [5, 18446744073709551615, 7] [5, 4, 11] True True False reaches_proof_with_real_outputs
+wrap_missing_last [5, 18446744073709551615, 6] [5, 4, 10] True False False reject_missing_exact_output
+multiwrap_duplicate_existing_low [2, 18446744073709551615, 18446744073709551615, 2] [2, 1, 0, 2] True True True reaches_proof_with_real_outputs
+bounded_8bit_duplicate_wrap_existing_low (3, (0, 1, 255), (0, 1, 0))
+bounded_12bit_duplicate_wrap_existing_low (3, (0, 1, 4095), (0, 1, 0))

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ID",
+    "Status",
+    "Campaign",
+    "Priority",
+    "Question",
+    "Anchors",
+    "Allowed work",
+    "Stop condition",
+    "Time budget",
+    "Expected output"
+  ],
+  "properties": {
+    "ID": { "type": "string", "pattern": "^[A-H][0-9]{3}$" },
+    "Status": {
+      "type": "string",
+      "enum": ["open", "in_progress", "completed", "blocked", "superseded"]
+    },
+    "Campaign": {
+      "type": "string",
+      "enum": ["A", "B", "C", "D", "E", "F", "G", "H"]
+    },
+    "Priority": {
+      "type": "string",
+      "enum": ["P1", "P2", "P3"]
+    },
+    "Question": { "type": "string", "minLength": 20 },
+    "Anchors": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 3 },
+      "minItems": 1
+    },
+    "Allowed work": {
+      "type": "string",
+      "enum": [
+        "source-review",
+        "deterministic-model",
+        "bounded-local-build",
+        "unit-harness",
+        "synthesis"
+      ]
+    },
+    "Stop condition": { "type": "string", "minLength": 10 },
+    "Time budget": { "type": "string", "pattern": "^<= [0-9]+s$" },
+    "Expected output": {
+      "type": "string",
+      "pattern": "^gpt-5\\.5-retest/second-stage/results/[A-H][0-9]{3}\\.md$"
+    },
+    "Scheduled after experiments": { "type": "integer", "minimum": 8 },
+    "Started at": { "type": "string" },
+    "Completed at": { "type": "string" },
+    "Result": {
+      "type": "string",
+      "enum": [
+        "killed",
+        "refined",
+        "needs-follow-up",
+        "blocked-build",
+        "candidate-bug",
+        "out-of-scope",
+        "duplicate"
+      ]
+    },
+    "Result note": {
+      "type": "string",
+      "pattern": "^gpt-5\\.5-retest/second-stage/results/[A-H][0-9]{3}\\.md$"
+    },
+    "Result classification": {
+      "type": "string",
+      "enum": [
+        "killed",
+        "refined",
+        "needs-follow-up",
+        "blocked-build",
+        "candidate-bug",
+        "out-of-scope",
+        "duplicate"
+      ]
+    }
+  }
+}

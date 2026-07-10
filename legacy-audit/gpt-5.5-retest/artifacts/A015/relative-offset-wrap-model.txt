@@ -1,0 +1,9 @@
+case | rel | abs | semantic_ok_hf6_plus | duplicate_abs | db_boundary
+direct_duplicate_zero_delta | [5, 0] | [5, 5] | False | True | could_reach_proofs_real_outputs_only
+nonzero_wrap_duplicate_existing_low | [5, 18446744073709551615, 1] | [5, 4, 5] | True | True | could_reach_proofs_real_outputs_only
+nonzero_wrap_nonduplicate_existing_low | [5, 18446744073709551615, 7] | [5, 4, 11] | True | False | could_reach_proofs_real_outputs_only
+nonzero_wrap_missing_middle | [10, 18446744073709551612, 9] | [10, 6, 15] | True | False | reject_before_proofs_missing=6
+late_duplicate_by_wrap | [2, 7, 18446744073709551612, 3] | [2, 9, 5, 8] | True | False | reject_before_proofs_missing=8
+8bit_low_existing_duplicate_example = ((0, 1, 255), (0, 1, 0))
+12bit_low_existing_duplicate_example = ((0, 1, 4095), (0, 1, 0))
+conclusion = wrap can precede absolute duplicate rejection; surviving entries are still exact existing DB outputs, not phantom outputs

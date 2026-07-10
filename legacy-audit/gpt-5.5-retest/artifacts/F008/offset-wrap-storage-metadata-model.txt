@@ -1,0 +1,51 @@
+F008 deterministic model: offset wrap plus stored output metadata
+
+Source commit:
+101e607139dd26e1b58006ac1d4b9c86b8c7c418
+
+Model objective:
+Check whether uint64 relative-offset wrap can make consensus validate one
+output commitment/range-proof while spend input verification selects another
+output from storage metadata.
+
+Abstract state:
+- rel: transaction input relative key_offsets.
+- abs[i]: cumulative uint64 sum of rel[0..i], modulo 2^64, matching
+  relative_output_offsets_to_absolute().
+- DB amount bucket: exact map (amount, amount_index) -> output_data_t.
+- output_data_t: pubkey, unlock_time, height, commitment.
+
+Cases:
+1. Missing wrapped row
+   rel [5, UINT64_MAX, 9] -> abs [5, 4, 13].
+   If amount index 13 is missing, bulk get_output_key(..., allow_partial=true)
+   returns a short output vector. scan_outputkeys_for_indexes rejects before
+   RingCT non-semantics verification.
+
+2. Existing wrapped row
+   rel [5, UINT64_MAX, 1] -> abs [5, 4, 5].
+   If amount indexes 4 and 5 exist, lookup returns DB rows for [5, 4, 5].
+   The duplicate is a duplicate of the same stored row, not a synthetic row.
+
+3. Amount-zero row
+   For amount == 0, LMDB returns stored output_data_t including commitment.
+   The commitment source is the accepted output lifecycle: ordinary v2 outPk
+   mask, or miner-v2 zeroCommit(validated coinbase amount).
+
+4. Nonzero transparent row
+   For amount != 0, LMDB reconstructs commitment as zeroCommit(amount) from
+   the same amount bucket used for exact lookup. No attacker-supplied hidden
+   commitment is paired with the row.
+
+Verifier handoff:
+- check_tx_input pushes only DB-returned pubkey and commitment into output_keys.
+- ver_input_proofs_rings expands the transaction with that dereferenced mix
+  ring and checks the expanded mixRing matches it before CLSAG/MLSAG verify.
+- input-verification ID, if supplied, is recomputed over full tx hash plus the
+  serialized dereferenced mix ring after current lookup and age/spent gates.
+
+Verdict:
+Offset wrap can alter the absolute amount indexes requested and can duplicate
+an existing row, but it cannot make one commitment/range-proof target be
+validated while a different storage metadata row is spent. Missing rows reject;
+existing rows are real DB-selected rows used directly by proof verification.

@@ -1,0 +1,83 @@
+diff --git a/src/cryptonote_basic/cryptonote_format_utils.cpp b/src/cryptonote_basic/cryptonote_format_utils.cpp
+index 7f2a150d66..b4d1f4097f 100644
+--- a/src/cryptonote_basic/cryptonote_format_utils.cpp
++++ b/src/cryptonote_basic/cryptonote_format_utils.cpp
+@@ -29,6 +29,7 @@
+ // Parts of this file are originally copyright (c) 2012-2013 The Cryptonote developers
+ 
+ #include <atomic>
++#include <limits>
+ #include <boost/algorithm/string.hpp>
+ #include "wipeable_string.h"
+ #include "string_tools.h"
+@@ -1525,6 +1526,18 @@ namespace cryptonote
+     return res;
+   }
+   //---------------------------------------------------------------
++  bool relative_output_offsets_to_absolute_checked(const std::vector<uint64_t>& off, std::vector<uint64_t>& res)
++  {
++    res = off;
++    for (size_t i = 1; i < res.size(); ++i)
++    {
++      if (res[i] > std::numeric_limits<uint64_t>::max() - res[i - 1])
++        return false;
++      res[i] += res[i - 1];
++    }
++    return true;
++  }
++  //---------------------------------------------------------------
+   std::vector<uint64_t> absolute_output_offsets_to_relative(const std::vector<uint64_t>& off)
+   {
+     std::vector<uint64_t> res = off;
+diff --git a/src/cryptonote_basic/cryptonote_format_utils.h b/src/cryptonote_basic/cryptonote_format_utils.h
+index f9e3977977..c72edab5fc 100644
+--- a/src/cryptonote_basic/cryptonote_format_utils.h
++++ b/src/cryptonote_basic/cryptonote_format_utils.h
+@@ -144,6 +144,7 @@ namespace cryptonote
+   bool check_inputs_overflow(const transaction& tx);
+   uint64_t get_block_height(const block& b);
+   std::vector<uint64_t> relative_output_offsets_to_absolute(const std::vector<uint64_t>& off);
++  bool relative_output_offsets_to_absolute_checked(const std::vector<uint64_t>& off, std::vector<uint64_t>& res);
+   std::vector<uint64_t> absolute_output_offsets_to_relative(const std::vector<uint64_t>& off);
+   void set_default_decimal_point(unsigned int decimal_point = CRYPTONOTE_DISPLAY_DECIMAL_POINT);
+   unsigned int get_default_decimal_point();
+diff --git a/src/cryptonote_core/blockchain.cpp b/src/cryptonote_core/blockchain.cpp
+index 0a0aa8734d..096b5b7c5c 100644
+--- a/src/cryptonote_core/blockchain.cpp
++++ b/src/cryptonote_core/blockchain.cpp
+@@ -149,7 +149,12 @@ bool Blockchain::scan_outputkeys_for_indexes(size_t tx_version, const txin_to_ke
+   // outputs list.  that is to say that absolute offset #2 is absolute offset
+   // #1 plus relative offset #2.
+   // TODO: Investigate if this is necessary / why this is done.
+-  std::vector<uint64_t> absolute_offsets = relative_output_offsets_to_absolute(tx_in_to_key.key_offsets);
++  std::vector<uint64_t> absolute_offsets;
++  if (!relative_output_offsets_to_absolute_checked(tx_in_to_key.key_offsets, absolute_offsets))
++  {
++    MERROR_VER("Output offset overflow for tx input amount = " << tx_in_to_key.amount);
++    return false;
++  }
+   std::vector<output_data_t> outputs;
+ 
+   bool found = false;
+@@ -5130,7 +5135,9 @@ bool Blockchain::prepare_handle_incoming_blocks(const std::vector<block_complete_
+       {
+         const txin_to_key &in_to_key = boost::get < txin_to_key > (txin);
+         // no need to check for duplicate here.
+-        auto absolute_offsets = relative_output_offsets_to_absolute(in_to_key.key_offsets);
++        std::vector<uint64_t> absolute_offsets;
++        if (!relative_output_offsets_to_absolute_checked(in_to_key.key_offsets, absolute_offsets))
++          SCAN_TABLE_QUIT("Output offset overflow while preparing scan table.");
+         for (const auto & offset : absolute_offsets)
+           offset_map[in_to_key.amount].push_back(offset);
+ 
+@@ -5194,7 +5201,9 @@ bool Blockchain::prepare_handle_incoming_blocks(const std::vector<block_complete_
+       for (const auto &txin : tx.vin)
+       {
+         const txin_to_key &in_to_key = boost::get < txin_to_key > (txin);
+-        auto needed_offsets = relative_output_offsets_to_absolute(in_to_key.key_offsets);
++        std::vector<uint64_t> needed_offsets;
++        if (!relative_output_offsets_to_absolute_checked(in_to_key.key_offsets, needed_offsets))
++          SCAN_TABLE_QUIT("Output offset overflow while reconstructing scan table entry.");
+ 
+         std::vector<output_data_t> outputs;
+         for (const uint64_t & offset_needed : needed_offsets)

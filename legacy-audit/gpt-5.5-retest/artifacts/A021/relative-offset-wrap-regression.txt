@@ -1,0 +1,5 @@
+case rel abs semantic_ok all_abs_exist duplicate_abs boundary
+zero_delta_direct_duplicate [5, 0] [5, 5] False True True reject_before_lookup
+wrap_duplicate_existing_low [5, 18446744073709551615, 1] [5, 4, 5] True True True reach_proof_with_real_outputs
+wrap_nonduplicate_existing_low [5, 18446744073709551615, 7] [5, 4, 11] True True False reach_proof_with_real_outputs
+wrap_missing_exact_output [5, 18446744073709551615, 6] [5, 4, 10] True False False reject_before_proofs

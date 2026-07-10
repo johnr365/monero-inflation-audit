@@ -1,0 +1,21 @@
+/loop 10m You are running an unattended GPT-5.5 second-stage post-seal Monero consensus bug-hunt cycle.
+
+Start by reading `gpt-5.5-retest/NEXT.md`, then `gpt-5.5-retest/second-stage/campaigns.md`, `gpt-5.5-retest/second-stage/summary.md`, `gpt-5.5-retest/second-stage/third-stage-checkpoint.md` if it exists, `gpt-5.5-retest/CLEANROOM-RULES.md`, `gpt-5.5-retest/SCOPE.md`, `gpt-5.5-retest/refs/allowed-inputs.md`, and root `DISCLOSURE.md`.
+
+This is post-seal work. You may read sealed blind outputs, replay outputs, root `audit/**`, root `ideas/**`, root `LOG.md`, root `STATE.md`, root `FINDINGS.md`, and other post-seal comparison artifacts when relevant to the selected backlog item. Do not rewrite sealed blind findings, do not claim independent rediscovery, and do not use the dirty `../monero` checkout as source truth.
+
+Use only the clean source checkout recorded in `gpt-5.5-retest/NEXT.md`. If that checkout is missing, dirty, or at the wrong commit, append a wrapper-readable blocker entry to `gpt-5.5-retest/second-stage/failures.md`, update `NEXT.md`, and stop.
+
+Work exactly one item from `gpt-5.5-retest/second-stage/backlog.jsonl` per fire. A valid queue item is either one Campaign A-G second-stage experimental/audit/model/build batch using `gpt-5.5-retest/PROMPTS/06-second-stage-experimental-hunt.md`, or one scheduled Campaign H queue-steward batch using `gpt-5.5-retest/PROMPTS/06A-second-stage-queue-steward.md`.
+
+If `gpt-5.5-retest/second-stage/third-stage-checkpoint.md` exists, this is checkpoint follow-up mode: do not preserve the old open-experiment floor, do not add tail-refill rows solely to keep cron busy, and supersede low-value duplicate/regression rows unless they add a new validation entry point, state transition, disagreement pair, model/harness artifact, hardening recommendation, or final evidence package.
+
+Selection rule: choose the first open scheduled steward item if its cadence is due; otherwise choose the highest-priority open experimental item, preserving backlog order within the same priority. Before starting work, reset stale `in_progress` items older than 30 minutes to `open` with a stale-run note unless their result file proves completion.
+
+If no steward is due and no Campaign A-G item is open, stop before doing exploratory work: create `gpt-5.5-retest/STOP`, write `gpt-5.5-retest/STOP.reason.md`, update `gpt-5.5-retest/NEXT.md`, and record that the focused queue is exhausted.
+
+Experiments must be local-only. Do not touch mainnet, testnet, stagenet, public seed nodes, wallets, mining, or network sync. Builds are allowed only when isolated, bounded, and under `gpt-5.5-retest/artifacts/` or another clearly generated path.
+
+If a credible consensus inflation or de-facto double-spend candidate appears, stop normal work, create `gpt-5.5-retest/STOP`, write `gpt-5.5-retest/STOP.reason.md`, update `gpt-5.5-retest/NEXT.md`, and follow `DISCLOSURE.md`. Do not continue broad exploration in the same cycle.
+
+End every normal Codex-executed cycle by writing exactly one result note under `gpt-5.5-retest/second-stage/results/`, atomically updating `gpt-5.5-retest/second-stage/backlog.jsonl`, `gpt-5.5-retest/second-stage/summary.md`, and `gpt-5.5-retest/NEXT.md`, then running `gpt-5.5-retest/second-stage/validate-backlog.sh`.

@@ -1,0 +1,119 @@
+A007 reduced-width fee/reward boundary model
+
+Scope:
+- Local-only deterministic arithmetic model.
+- No network, wallet, mining, sync, daemon, or chain state access.
+- Models the current hard-fork miner reward predicate:
+  accepted iff non-wrapping miner output sum equals uintN(base_reward + fee_summary).
+
+Source predicate mirrored:
+- Non-coinbase fee terms are used by block reward validation after transaction checks.
+- Block validation accumulates fee_summary with uint64_t addition.
+- Miner output summation must not overflow because prevalidate_miner_transaction calls check_outs_overflow.
+- HF13+ validate_miner_transaction requires exact equality with base_reward + fee.
+
+Command:
+
+python3 - <<'PY'
+from itertools import product
+
+def valid_transparent_tx(width, inputs, outputs):
+    M=(1<<width)-1
+    s=0
+    for x in inputs:
+        if s+x>M: return 'reject_input_overflow'
+        s += x
+    in_sum=s
+    s=0
+    for x in outputs:
+        if s+x>M: return 'reject_output_overflow'
+        s += x
+    out_sum=s
+    if in_sum < out_sum: return 'reject_spend_more_than_inputs'
+    return in_sum-out_sum
+
+def block_accepts(width, base, fees, miner_outputs, exact=True):
+    M=(1<<width)-1
+    fee_summary=0
+    for fee in fees:
+        fee_summary=(fee_summary+fee)&M
+    money=0
+    for o in miner_outputs:
+        if money+o>M: return False, fee_summary, None, 'miner_output_overflow'
+        money += o
+    allowance=(base+fee_summary)&M
+    if allowance < money: return False, fee_summary, allowance, 'over_reward'
+    if exact and allowance != money: return False, fee_summary, allowance, 'not_exact'
+    return True, fee_summary, allowance, 'accepted'
+
+def triples_with_zero_and_max(M):
+    out=[]
+    for x in range(M+1):
+        for fees in ((0,M,x),(0,x,M),(M,0,x),(M,x,0),(x,0,M),(x,M,0)):
+            out.append(fees)
+    return sorted(set(out))
+
+special = lambda M: sorted(set([0,1,2,3,M//2,M-2,M-1,M]))
+for width in (4,8,12):
+    M=(1<<width)-1
+    bad=[]; accepts=0; wraps=0; cases=0
+    vals=special(M)
+    for base in vals:
+        for n in (2,3,4):
+            for fees in product(vals, repeat=n):
+                if not (0 in fees and M in fees):
+                    continue
+                true=base+sum(fees)
+                if true>M: wraps += 1
+                allowance=(base+sum(fees))&M
+                ok, fee_mod, al, why = block_accepts(width, base, fees, [allowance])
+                cases += 1
+                if ok:
+                    accepts += 1
+                    if allowance>true:
+                        bad.append(('direct', width, base, fees, fee_mod, allowance, true))
+                for a in vals:
+                    b=allowance-a
+                    if 0 <= b <= M:
+                        ok, fee_mod, al, why = block_accepts(width, base, fees, [a,b])
+                        if ok and a+b>true:
+                            bad.append(('partition', width, base, fees, fee_mod, (a,b), true))
+    print('width', width, 'mixed_zero_max_cases', cases, 'true_wrap_cases', wraps, 'accepted_exact_mod_cases', accepts, 'bad_over_true', len(bad))
+    if bad[:3]: print('bad_examples', bad[:3])
+
+width=8; M=(1<<width)-1; bad=[]; checked=0; accepted=0
+for base in range(M+1):
+    for fees in triples_with_zero_and_max(M):
+        checked += 1
+        true=base+sum(fees)
+        allowance=(base+sum(fees))&M
+        ok, fee_mod, al, why = block_accepts(width, base, fees, [allowance])
+        if ok:
+            accepted += 1
+            if allowance>true:
+                bad.append((base, fees, allowance, true))
+print('exhaustive_width8_ordered_triples_with_zero_and_max', checked, 'accepted', accepted, 'bad_over_true', len(bad))
+
+print('transparent_fee_examples_width', 8)
+M=255
+for ins,outs in [([M],[0]),([M],[M]),([M,1],[0]),([M-1,1],[0]),([M],[1])]:
+    print(' inputs', ins, 'outputs', outs, 'fee_or_reject', valid_transparent_tx(8, ins, outs))
+PY
+
+Observed output:
+
+width 4 mixed_zero_max_cases 5072 true_wrap_cases 5063 accepted_exact_mod_cases 5072 bad_over_true 0
+width 8 mixed_zero_max_cases 5072 true_wrap_cases 5063 accepted_exact_mod_cases 5072 bad_over_true 0
+width 12 mixed_zero_max_cases 5072 true_wrap_cases 5063 accepted_exact_mod_cases 5072 bad_over_true 0
+exhaustive_width8_ordered_triples_with_zero_and_max 391680 accepted 391680 bad_over_true 0
+transparent_fee_examples_width 8
+ inputs [255] outputs [0] fee_or_reject 255
+ inputs [255] outputs [255] fee_or_reject 0
+ inputs [255, 1] outputs [0] fee_or_reject reject_input_overflow
+ inputs [254, 1] outputs [0] fee_or_reject 255
+ inputs [255] outputs [1] fee_or_reject 254
+
+Conclusion:
+- For mixed zero/max/carry fee terms, accepted modulo miner output equals or underclaims the true mathematical base-plus-fee value.
+- Per-transaction transparent fee examples preserve the source-side nonwrapping input/output precondition.
+- No candidate inflation or de-facto double-spend path appeared.

@@ -1,0 +1,14 @@
+/cron-logs/
+/.cycle.lock
+/STOP
+/STOP.reason.md
+/second-stage/runner-state.env
+/second-stage/current-run.env
+/second-stage/status.md
+
+# Rebuildable local experiment worktrees/build outputs.
+/artifacts/experiments/*/build/
+/artifacts/experiments/*/build-*/
+/artifacts/experiments/*/cmake-probe*/
+/artifacts/experiments/*/source-patched/
+/artifacts/experiments/*/*.log

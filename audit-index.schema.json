@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/monero-consensus-audit/audit-index.schema.json",
+  "title": "Monero consensus audit research index",
+  "description": "Machine-readable index of the legacy RingCT and FCMP++ consensus-audit claims (assumption-ledger entries, invariant-map cells, and FCMP target verdicts).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["generated", "pins", "claims"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "generated": {
+      "type": "string",
+      "description": "Generation date (ISO 8601, YYYY-MM-DD).",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "pins": {
+      "type": "object",
+      "description": "The commit hashes the audit is pinned to.",
+      "additionalProperties": false,
+      "required": ["legacy", "fcmp_fork", "fcmp_base", "monero_oxide"],
+      "properties": {
+        "legacy": { "type": "string" },
+        "fcmp_fork": { "type": "string" },
+        "fcmp_base": { "type": "string" },
+        "monero_oxide": { "type": "string" }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/claim" }
+    }
+  },
+  "$defs": {
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "phase", "statement", "verdict", "source_pin", "artifact_anchor"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Claim identifier, e.g. A1, I5, B4, T-DS, B-OXIDE-SOUND-CORE.",
+          "minLength": 1
+        },
+        "phase": {
+          "type": "string",
+          "enum": [
+            "legacy-phase-1",
+            "legacy-phase-2",
+            "legacy-phase-4",
+            "legacy-phase-5-6",
+            "legacy-invariant",
+            "fcmp"
+          ]
+        },
+        "statement": {
+          "type": "string",
+          "description": "One-sentence paraphrase of the assumption, invariant, or target.",
+          "minLength": 1
+        },
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "closed-negative",
+            "confirmed",
+            "refuted",
+            "partial-kill",
+            "open",
+            "missing-input"
+          ]
+        },
+        "invariants": {
+          "type": "array",
+          "description": "Related invariant IDs (I1..I8, B1..B6) when the row names them.",
+          "items": {
+            "type": "string",
+            "pattern": "^[IB][0-9]+$"
+          }
+        },
+        "qualification": {
+          "type": "string",
+          "description": "Caveat or residual note attached to the verdict."
+        },
+        "source_pin": {
+          "type": "string",
+          "description": "The relevant pin hash (legacy claims -> legacy pin; FCMP -> fcmp_fork).",
+          "minLength": 1
+        },
+        "artifact_anchor": {
+          "type": "string",
+          "description": "file:line of a shipped doc in this repo recording the reasoning/verdict; must resolve.",
+          "pattern": "^.+:[0-9]+$"
+        },
+        "source_anchor": {
+          "type": "object",
+          "description": "Primary file::symbol (+line) cited in the external pinned source tree.",
+          "additionalProperties": false,
+          "required": ["ref", "path", "line"],
+          "properties": {
+            "ref": {
+              "type": "string",
+              "description": "Pinned tree reference, e.g. monero@101e607139, monero-oxide@0e438aed, monero-fcmp@8ed2f782."
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

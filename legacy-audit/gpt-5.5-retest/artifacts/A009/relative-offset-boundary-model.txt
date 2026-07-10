@@ -1,0 +1,8 @@
+name rel abs hf6_gate lookup_gate duplicate_abs reaches_proof_material
+adjacent_duplicate_rejected_by_zero_delta [5, 0] [5, 5] False True True False
+wrap_to_existing_duplicate [5, 18446744073709551615, 1] [5, 4, 5] True True True True
+wrap_to_existing_nonduplicate [5, 18446744073709551615, 7] [5, 4, 11] True True False True
+wrap_missing_intermediate [5, 18446744073709551615, 6] [5, 4, 10] True False False False
+large_nonwrap_existing [5, 6, 7] [5, 11, 18] True True False True
+reduced_width_8_duplicate_existing_example ([0, 1, 255], [0, 1, 0])
+reduced_width_12_duplicate_existing_example ([0, 1, 4095], [0, 1, 0])

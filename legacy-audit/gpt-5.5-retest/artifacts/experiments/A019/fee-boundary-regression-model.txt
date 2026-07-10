@@ -1,0 +1,9 @@
+width=4
+ exact_cases=970 exact_wrap_cases=966 exact_over_true=0
+ legacy_accept_cases=5636 legacy_wrap_accept=5632 legacy_over_true=0
+width=8
+ exact_cases=970 exact_wrap_cases=966 exact_over_true=0
+ legacy_accept_cases=101876 legacy_wrap_accept=101872 legacy_over_true=0
+width=12
+ exact_cases=970 exact_wrap_cases=966 exact_over_true=0
+ legacy_accept_cases=1641716 legacy_wrap_accept=1641712 legacy_over_true=0
