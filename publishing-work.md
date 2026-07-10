@@ -1,5 +1,17 @@
 # publishing-work.md - pre-publication checklist
 
+> **STATUS: HISTORICAL — checklist executed; publication completed 2026-07-10 (`baseline-2026-07`).**
+>
+> This file is retained as a record of the publication process, not as pending work. The
+> checkboxes below were deliberately left as-written rather than retro-checked. File paths
+> herein reflect the pre-publication workspace layout - many have since moved, mostly under
+> `legacy-audit/` (e.g. `STATE.md`, `PLAN.md`, `FINDINGS.md`, `RUNBOOK.md`,
+> `ideas/attack-angles.md`, `audit/*.md`, `research/papers/README.md`). `DISCLOSURE.md` is
+> the binding disclosure policy and overrides this file: wherever this file says a live
+> finding "goes to MRL first," that means privately to the Monero project via HackerOne
+> (`hackerone.com/monero`) or PGP-encrypted email to maintainers per `DISCLOSURE.md` -
+> **never** the public MRL Matrix channel or any other public venue.
+
 **Status: PUBLISH is gated; PREP is not.** This file is what needs doing *before* this
 workspace could go public on GitHub. Split it two ways:
 
@@ -87,7 +99,8 @@ vulnerability report, NOT a security clearance for Monero.
       point-in-time negative result**.
 - [ ] Lead with the **disclosure posture**: this is defensive research; if a forker's run
       finds a live bug, it goes to MRL first, never public. Link `DISCLOSURE.md`.
-- [ ] State the **point-in-time caveat** loudly: audit is pinned to v0.18.0.0 (2022-era);
+- [ ] State the **point-in-time caveat** loudly: audit is pinned to a 2026-06-05 master
+      snapshot (`101e60713`) bearing a v0.18.0.0-derived version string, not actual 2022-era code;
       value decays as Monero evolves; this is NOT a standing all-clear for current Monero.
 - [ ] Frame the negative result as **"here is our reasoning, verify it"** not "Monero is
       safe." Keep `FINDINGS.md`'s existing "PHASE-1 negative, NOT final" hedging up front.

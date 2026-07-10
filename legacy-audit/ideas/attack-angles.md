@@ -400,7 +400,8 @@ Tier-2 remainder (AA6/AA7/AA8/AA9) after the queue, or pulled up if a cycle surf
   tests; only contrib/epee/net + src/p2p + tests + utils/fish touched; consensus-keyword scan = 0 hits). No post-pin
   inflation regression; pin is consensus-equivalent to master. Pin-advance = human decision (BLOCKERS.md 2026-06-06c).
   M3 stays the natural RE-RUN angle as master accrues new commits (re-fetch + diff from 8e3e85fda on a later fire).
-- **Mechanism:** the pin is 2022-era `v0.18.0.0`. Diff it against current `master` for consensus-relevant changes; a
+- **Mechanism:** the pin was originally assumed to be 2022-era `v0.18.0.0` (corrected above: it is a 2026-06-05
+  master snapshot). Diff it against current `master` for consensus-relevant changes; a
   regression introduced AFTER the pin is a live present-day finding the frozen audit structurally cannot see. The only
   queued item that can surface a today-bug.
 - **Discipline:** this is a NEW point-in-time result, NOT a re-verification of the pinned audit - state it explicitly

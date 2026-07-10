@@ -32,6 +32,11 @@ to exploit one. Exploitation is out of scope in every form.
   sensitive artifact in the project). If a sanitized, exploit-free runner is later worth
   publishing, add a deliberate, reviewed `.gitignore` carve-out for that specific file -
   do not un-ignore the directory.
+- One such carve-out exists today: the sanitized, human-reviewed defensive artifacts
+  (models and defensive patches, no exploit-capable code) under
+  `legacy-audit/gpt-5.5-retest/artifacts/experiments/`, enumerated in
+  `scripts/approved-artifacts.txt` and enforced by `scripts/prepublish-check.sh`.
+  Everything else under `fixtures/`, `experiments/`, or `repro/` remains local-only.
 - Cloning the public source is itself zero-risk; this gate binds hardest before anything
   lands in any audit's `fixtures/`, `experiments/`, or `repro/` (e.g. `legacy-audit/repro/`).
 

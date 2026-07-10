@@ -30,10 +30,14 @@ repo. See [`SECURITY.md`](SECURITY.md) for the foot-gun guard.
 
 ## Point-in-time caveat (the result decays)
 
-The audit is pinned to old code and its value decays as Monero evolves:
+The audit is pinned to a snapshot and its value decays as Monero evolves past that point:
 
-- **Legacy audit** → `monero 101e607139…` (`v0.18.0.0-1809`, 2022-era, tip = hard
-  fork 16: CLSAG + Bulletproofs+).
+- **Legacy audit** → `monero 101e607139…` (`v0.18.0.0-1809`, a 2026-06-05 master
+  snapshot — the `v0.18.0.0` version string is just the last release tag, not the
+  code's age; tip = hard fork 16: CLSAG + Bulletproofs+). `legacy-audit/LOG.md`
+  ledger A44
+  verified it consensus-equivalent to master `8e3e85fda` (2026-06-06) at audit
+  close, so staleness accrues from 2026-06-05 onward.
 - **FCMP++ delta audit** → the `seraphis-migration/monero` fork `8ed2f782…`
   (`v0.19.0.0-beta.2.0`) + `monero-oxide 0e438aed…` (a *movable* Cargo rev; beta
   consensus is **not** frozen).
@@ -123,7 +127,11 @@ only on a private isolated network and only by human decision; disclosure runs
 through the gate in `DISCLOSURE.md`. Cloning public source and reading it is
 zero-risk; everything sensitive (exploit construction, PoCs) is local-only and the
 `fixtures/`/`experiments/`/`repro/` directories are gitignored so a PoC cannot be
-pushed by reflex.
+pushed by reflex. One reviewed exception ships: 31 sanitized defensive artifacts
+(models/patches, no exploit code) under
+`legacy-audit/gpt-5.5-retest/artifacts/experiments/` — a deliberate, reviewed
+carve-out (see its README and `scripts/approved-artifacts.txt` for the approved
+manifest). Anything new, unreviewed, or exploit-capable stays local-only.
 
 ## What ships vs. what doesn't
 
