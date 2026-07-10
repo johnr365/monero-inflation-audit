@@ -2,15 +2,16 @@
 
 This directory is the **FCMP++ delta layer** over the sealed legacy handbook
 (`$REPO/handbook/`). The legacy handbook maps Monero's
-consensus components and proves an anti-inflation/double-spend invariant set (I1–I8, B1–B6,
-A1–A57) against the **pre-FCMP++** code. This delta determines whether each of those
+consensus components and records the anti-inflation/double-spend invariant set (I1–I8, B1–B6,
+A1–A57) established by the accompanying legacy audit against the **pre-FCMP++** code. This delta determines whether each of those
 invariants survives the FCMP++/Carrot release, maps the new attack surface, and produces a
 ranked inspection plan for the live inflation/double-spend hunt.
 
 **Charter (inherited).** Find and responsibly disclose an INFLATION or DOUBLE-SPEND bug in
 Monero — creating XMR from nothing, or de-facto double-spending. **Defensive only.** Discovery
-and disclosure to the Monero Research Lab is success; exploitation is out of scope. All work is
-performed by AI for continuation by future AI sessions.
+and responsible disclosure through the private channels in [`../DISCLOSURE.md`](../DISCLOSURE.md)
+is success — never first in the public MRL Matrix channel; exploitation is out of scope. All work
+is performed by AI for continuation by future AI sessions.
 
 ## Pins (both ends of the diff + the off-tree proof crypto)
 

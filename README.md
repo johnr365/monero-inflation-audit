@@ -4,10 +4,9 @@
 against inflation and double spending.**
 
 This repository preserves the reasoning and working structure from several AI-led
-reviews of Monero consensus code: maps of consensus-critical components,
-anti-inflation invariants, a ledger of assumptions and verdicts, tested attack
-hypotheses, and the principal audit claims linked to evidence in pinned source
-revisions. It exists so another researcher or AI system can audit the reasoning,
+reviews of Monero consensus code: two source-code handbooks, anti-inflation
+invariants, a ledger of assumptions and verdicts, tested attack hypotheses, and
+the principal audit claims linked to evidence in pinned source revisions. It exists so another researcher or AI system can audit the reasoning,
 retrace targeted checks, or retarget the investigation without rebuilding the
 research context from zero. In practical terms, it can save the initial work of
 mapping consensus-critical code paths, reconstructing the relevant invariants, and
@@ -25,6 +24,11 @@ continued by AI — including future, more capable models.
 
 ## What this lets you do
 
+- **Navigate the codebase faster:** use the
+  [legacy codebase handbook](handbook/README.md) to locate consensus-critical
+  components, symbols, trust boundaries, and risk areas, then the
+  [FCMP++ delta handbook](handbook-fcmp-delta/README.md) to see what changed,
+  where new seams appeared, and which invariants required re-checking.
 - **Inspect the evidence:** trace individual claims from
   [`audit-index.json`](audit-index.json) and the
   [assumption ledger](legacy-audit/audit/assumption-ledger.md) to the recorded
@@ -49,7 +53,7 @@ continued by AI — including future, more capable models.
 | Verify individual conclusions | [`audit-index.json`](audit-index.json) and [`legacy-audit/audit/replay-queue.md`](legacy-audit/audit/replay-queue.md) |
 | Understand the consensus surface | [`handbook/README.md`](handbook/README.md) and [`handbook/index.md`](handbook/index.md) |
 | Follow the FCMP++ delta review | [`handbook-fcmp-delta/README.md`](handbook-fcmp-delta/README.md) → [`fcmp-audit/FINAL-STATUS.md`](fcmp-audit/FINAL-STATUS.md) |
-| Continue where the audit left off | [`legacy-audit/STATE.md`](legacy-audit/STATE.md) (resume capsule) → `legacy-audit/LOG.md` tail |
+| Continue where the audit left off | [`legacy-audit/STATE.md`](legacy-audit/STATE.md) (resume capsule) → [`legacy-audit/LOG.md`](legacy-audit/LOG.md) tail |
 | Run the blind clean-room path | [`legacy-audit/gpt-5.5-retest/README.md`](legacy-audit/gpt-5.5-retest/README.md) |
 | Continue with a non-Claude system | [`PORTING.md`](PORTING.md) |
 
