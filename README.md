@@ -5,19 +5,23 @@ against inflation and double spending.**
 
 This repository preserves the reasoning and working structure from several AI-led
 reviews of Monero consensus code: maps of consensus-critical components,
-anti-inflation invariants, a ledger of assumptions and verdicts, and tested attack
-hypotheses, with every claim anchored to pinned source revisions. It exists so
-another researcher or AI system can audit the reasoning, reproduce targeted
-checks, or retarget the investigation without rebuilding the research context from
-zero. The work was **100% AI-executed under human direction** (scope and
-priorities only), and it is structured to be read, executed, and continued by AI —
-including future, more capable models.
+anti-inflation invariants, a ledger of assumptions and verdicts, tested attack
+hypotheses, and the principal audit claims linked to evidence in pinned source
+revisions. It exists so another researcher or AI system can audit the reasoning,
+retrace targeted checks, or retarget the investigation without rebuilding the
+research context from zero. In practical terms, it can save the initial work of
+mapping consensus-critical code paths, reconstructing the relevant invariants, and
+rediscovering hypotheses that have already been tested.
 
 **Result:** no inflation or double-spend bug was found in the audited surfaces at
-the pinned revisions (June 2026 snapshots). This is a scoped, point-in-time
-negative result — not proof that Monero is secure and not a security clearance for
-current code. The FCMP++ review also retains one explicit external-proof
-dependency (`B-OXIDE-SOUND-CORE`).
+the pinned revisions (April–June 2026 pins, detailed below). This is a scoped,
+point-in-time negative result — not proof that Monero is secure and not a security
+clearance for current code. The FCMP++ review also retains one explicit
+external-proof dependency (`B-OXIDE-SOUND-CORE`).
+
+**Provenance:** the research was **100% AI-executed under human direction** (scope
+and priorities only), and the workspace is structured to be read, executed, and
+continued by AI — including future, more capable models.
 
 ## What this lets you do
 
