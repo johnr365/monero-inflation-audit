@@ -44,3 +44,7 @@ hb-staging/
 /INSIDER-AUDIT-PLAN.md
 *.code-workspace
 /PUBLISH-PLAN.md
+
+# Private FCMP++ stage evidence lives OUTSIDE this repo; never track it if placed inside.
+/fcmp-stage-audit/
+fcmp-stage-audit/repro/
