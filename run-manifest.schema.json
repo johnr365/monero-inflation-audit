@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/monero-consensus-audit/run-manifest.schema.json",
+  "title": "FCMP++ stage audit — per-run manifest (run-manifest-v1)",
+  "description": "Immutable per-run manifest recorded in the evidence commit of each independent model run (runs/<model>/RUN-MANIFEST.json). Carries only values that exist BEFORE the evidence commit is created; the identities of the evidence commit/tree themselves live only in SEAL.json (seal-v1). This schema is committed BEFORE the sanitized base is generated so both runs validate against identical structure.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "status",
+    "model",
+    "inputs",
+    "blinding",
+    "timeline",
+    "phase_a_commit"
+  ],
+  "properties": {
+    "schema_version": { "const": "run-manifest-v1" },
+    "run_id": {
+      "type": "string",
+      "description": "Stable run identifier, e.g. claude or codex.",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["in-progress", "phase-a-checkpointed", "evidence-complete"]
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["judge", "runtime", "runtime_version"],
+      "properties": {
+        "judge": {
+          "type": "string",
+          "description": "Exact judging-model identifier — 'Claude Code' / 'Codex' alone is NOT one (e.g. claude-fable-5, gpt-5.5).",
+          "minLength": 1
+        },
+        "runtime": { "type": "string", "minLength": 1 },
+        "runtime_version": { "type": "string", "minLength": 1 },
+        "reasoning_configuration": { "type": "string" },
+        "workers": {
+          "type": "array",
+          "description": "Every process that could influence the run (recon subagents, scripts, tools). Empty during a judge-only Phase A.",
+          "items": { "$ref": "#/$defs/worker" }
+        }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "phase_a_manifest_sha256",
+        "sanitized_base_commit",
+        "sanitized_base_tree",
+        "policy_commit",
+        "source_exports"
+      ],
+      "properties": {
+        "phase_a_manifest_sha256": { "$ref": "#/$defs/sha256" },
+        "phase_b_manifest_sha256": {
+          "description": "Present once Phase B is introduced; absent while a run is still in Phase A.",
+          "$ref": "#/$defs/sha256"
+        },
+        "sanitized_base_commit": { "$ref": "#/$defs/gitsha" },
+        "sanitized_base_tree": { "$ref": "#/$defs/gitsha" },
+        "policy_commit": {
+          "description": "The committed AGENTS.md/DISCLOSURE.md candidate-policy commit the run descends from.",
+          "$ref": "#/$defs/gitsha"
+        },
+        "source_exports": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/source_export" }
+        }
+      }
+    },
+    "blinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enforcement", "read_allowlist", "deny_read", "limitations"],
+      "properties": {
+        "enforcement": { "$ref": "#/$defs/enforcement" },
+        "read_allowlist": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "deny_read": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "limitations": {
+          "type": "array",
+          "description": "Honest record of what a weaker-than-sandbox enforcement mode does NOT guarantee.",
+          "items": { "type": "string" }
+        },
+        "sandbox_unavailable_reason": {
+          "type": "string",
+          "description": "Required whenever enforcement is not enforced-object-and-filesystem."
+        },
+        "operator_approval": {
+          "type": "string",
+          "description": "Human authorization for a weaker enforcement mode (who + date)."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "enforcement": { "const": "enforced-object-and-filesystem" }
+            }
+          },
+          "else": {
+            "required": ["sandbox_unavailable_reason", "operator_approval"]
+          }
+        }
+      ]
+    },
+    "timeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["started_at"],
+      "properties": {
+        "started_at": { "$ref": "#/$defs/utc" },
+        "phase_a_completed_at": { "$ref": "#/$defs/utc" },
+        "phase_b_introduced_at": { "$ref": "#/$defs/utc" },
+        "evidence_completed_at": { "$ref": "#/$defs/utc" }
+      }
+    },
+    "phase_a_commit": {
+      "description": "The immutable Phase-A checkpoint commit this run's evidence commit descends from.",
+      "$ref": "#/$defs/gitsha"
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "gitsha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "utc": {
+      "type": "string",
+      "description": "UTC timestamp, passed in (never synthesized).",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "enforcement": {
+      "type": "string",
+      "enum": [
+        "enforced-object-and-filesystem",
+        "enforced-object-only",
+        "procedural-only"
+      ]
+    },
+    "source_export": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "pin", "canonical_inventory_sha256", "mount", "access"],
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["stage", "beta", "stage-base", "beta-base", "monero-oxide"]
+        },
+        "pin": { "type": "string", "minLength": 1 },
+        "canonical_inventory_sha256": { "$ref": "#/$defs/sha256" },
+        "mount": {
+          "type": "string",
+          "description": "Read-only export path presented to the run.",
+          "minLength": 1
+        },
+        "access": { "const": "read-only" }
+      }
+    },
+    "worker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["worker_id", "model", "runtime", "role", "read_allowlist", "network_policy", "output_channel"],
+      "properties": {
+        "worker_id": { "type": "string", "minLength": 1 },
+        "model": { "type": "string", "minLength": 1 },
+        "runtime": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 },
+        "sandbox_attestation": {
+          "type": "string",
+          "description": "Absent under procedural-only enforcement; the deny_read discipline governs instead."
+        },
+        "read_allowlist": { "type": "array", "items": { "type": "string" } },
+        "network_policy": { "type": "string", "minLength": 1 },
+        "output_channel": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
