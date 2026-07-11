@@ -1,0 +1,12 @@
+{
+  "target_pin": "228b9b7f51c3bb2a16c4c38dbaf847e95db01f81",
+  "stage_base": "f9fe258d117c3c43f2ad6828218a3cf4e88a0edf",
+  "beta_pin": "8ed2f782517db08bd6069517b7dcc2959b816e69",
+  "beta_base": "230de379498039b5ca229ab80d4dd04812bb33cd",
+  "monero_oxide": "0e438aed2cce5c0ab8a935916c1a89bb0077f97f",
+  "crypto_bigint": "78352771313f1e9b8e48abe5ce30d50d6bdd291d",
+  "observed_branch": "refs/remotes/fcmp/fcmp++-stage",
+  "observed_branch_position": "228b9b7f51c3bb2a16c4c38dbaf847e95db01f81",
+  "comparison_a": "f9fe258d117c3c43f2ad6828218a3cf4e88a0edf..228b9b7f51c3bb2a16c4c38dbaf847e95db01f81",
+  "comparison_b": "230de379498039b5ca229ab80d4dd04812bb33cd..8ed2f782517db08bd6069517b7dcc2959b816e69  vs  f9fe258d117c3c43f2ad6828218a3cf4e88a0edf..228b9b7f51c3bb2a16c4c38dbaf847e95db01f81"
+}

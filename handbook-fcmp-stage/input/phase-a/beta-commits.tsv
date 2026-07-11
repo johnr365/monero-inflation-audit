@@ -1,0 +1,120 @@
+8ed2f782517db08bd6069517b7dcc2959b816e69	Jeffro	2026-05-26T15:12:48-05:00	Merge pull request #399 from jeffro256/prepare-v0.19.0.0-beta.2.0
+ab6ca85e074a15f37d8dc91986579b825642eb49	Jeffro	2026-05-26T15:12:25-05:00	Merge pull request #401 from SNeedlewoods/x_safety_for_future_fork_on_restore_height_on_wallet_creation
+9cfb981ff7484d1a95b20daf31fe5b578b74dd0e	Jeffro	2026-05-26T15:11:50-05:00	Merge pull request #405 from j-berman/rerelay-verID-beta
+8b6f6bca7db559f72ca0014b8897c57a3bf02af3	Justin Berman	2026-05-23T02:27:32+00:00	@jeffro256 review comment
+f3dfcdc13e4cfe432a37109b3908dce3a928e59b	j-berman	2026-05-15T09:49:57-07:00	accidental delete
+41d902704f50ee080daed3cf1396d02a4bacfab8	j-berman	2026-05-15T09:46:28-07:00	And stronger code versus comment
+7a049ed43264f234d458687a6ac2b3cc4f12f216	j-berman	2026-05-15T09:42:31-07:00	Just use tx.pruned as a guide
+d1a9225bfbae0822d2a9a1e6af1da95bd9cc73b6	j-berman	2026-05-14T20:25:05-07:00	Keep meta.max_used_block_height set for FCMP++ txs
+303c70bb95b6d9f181b979d4e9884ff73e438328	j-berman	2026-05-14T16:35:17-07:00	Use reference_block as meta.max_block_height for FCMP++ txs
+4e378776fb074cc9863337fe3a716837c3a4ded6	j-berman	2026-05-13T15:41:44-07:00	txpool: don't re-relay invalid FCMP++ txs
+e642d5c4affb36deb8f51ce30b0e949299f885f0	Jeffro	2026-05-26T12:01:15-05:00	Merge pull request #398 from jeffro256/fcmp++-beta2-forks
+b53e2523b9d3c48396a77f09d73bc636ac277e1e	jeffro256	2026-05-20T14:54:36-05:00	hardforks: update beta 2.x stressnet v17/v18 fork height
+3b30465b55f987dacb9b06d653f7046eb781c356	Jeffro	2026-05-26T00:18:33-05:00	Merge pull request #397 from jeffro256/fcmp++-beta2-rollback
+21de73d91779acb5a9953925ac69f8c27975b4ba	jeffro256	2026-05-23T10:24:58-05:00	BlockchainDB: pop_block_fast()
+0eff9a82dcebaf50e9d961c5b9c74506919391e3	Justin Berman	2026-05-22T17:27:24-07:00	Merge pull request #402 from tobtoht/s_ci_guix_mirror
+b1608090005081b5cbe7ed9f2d4e5a3796099bbc	tobtoht	2026-05-22T22:01:05+02:00	ci: guix: use mirror
+4c35e824da957b4fb4ea142731d83c53894c75be	SNeedlewoods	2026-05-22T23:46:37+02:00	use latest hard fork block for get_approximate_blockchain_height & update approximate_rolled_back_blocks squashed fix: add safety for future fork heights, reset testnet rollback to 0 for v18 fork
+e92acd7c8a68ea1a36e1b1d526095bcf04abad7b	Jeffro	2026-05-22T13:18:44-05:00	Merge pull request #400 from tobtoht/ci_guix_fix
+54557fe8ac6edb81579709aa6bfb46ef001314d2	tobtoht	2026-05-21T20:00:44+02:00	ci: guix: update to 1.5.0
+27202515e02347d61961cf083454e7834d444150	tobtoht	2026-05-20T21:49:25+02:00	ci: guix: use https for substitute server
+4fa8c8a9ba5b0b8ce06065d3cbfa3158bf4f1de9	jeffro256	2026-05-21T23:22:44-05:00	Prepare v0.19.0.0-beta.2.0
+a6bf646eda8380b05385399eba94ac22594be418	Jeffro	2026-05-20T17:26:11-05:00	Merge pull request #393 from jeffro256/change_ltm_window_beta
+bb9dc8ba7180214d9178729fe4fcef9e52c9c11c	Jeffro	2026-05-20T17:25:53-05:00	Merge pull request #396 from jeffro256/fcmp_rust_rm_msvc_toolchain_beta
+f55c011aa022267a23fa10a5f8fdebf28a668c0d	Jeffro	2026-05-20T17:25:37-05:00	Merge pull request #395 from jeffro256/fcmp_rust_optim_rel_beta
+e3480d86e0d964d486c41d561ca27fff45b887d6	jeffro256	2026-05-20T14:36:23-05:00	Blockchain: add Beta stressnet 1.x rollback
+50346b39f9bd4f38047b9466073c440f1a0a5827	jpk68	2026-05-13T12:55:36+02:00	fcmp_pp_rust: remove msvc toolchain
+48c7570295e74467d761d0878213212fd6b11510	jpk68	2026-05-13T12:50:01+02:00	fcmp_pp_rust: optimize releasee profile
+1a45f8b810aed25e51a96074868ff9ff750da39c	Jeffro	2026-05-20T13:42:22-05:00	Merge pull request #360 from j-berman/fix-unrestricted-rpc-beta
+0cc0c137b1131c507893d9e8d6ded88e4cb2c5a1	Jeffro	2026-05-20T12:04:46-05:00	Merge pull request #394 from jeffro256/rm_hybrid_references_in_wallet2_beta
+72b190f17da4ba9da2d06d2ed9397e0bc61e46d9	Jeffro	2026-05-19T16:30:21-05:00	Merge pull request #361 from j-berman/saner-hf-check-beta
+65e415b4f59ca4da20e3631dad7f240f420cf29b	jeffro256	2026-04-28T10:05:36-05:00	wallet: remove references to hybrid key hierarchy
+a4233c953459258406d2224812ff252bc1d75437	jeffro256	2026-05-19T01:41:21-05:00	blockchain: handle changing LTM window size
+d1adfbba21cdde7cec4b732ae4682ac44ee79167	Justin Berman	2026-05-13T10:48:20-07:00	Merge pull request #383 from selsta/tx-relay
+1ed9128c1bff3113dc0c8df6a0b58cee64302548	selsta	2026-05-13T19:40:14+02:00	request_manager: fix in_flight_requests leak on stale removal
+a3c9d7aa3adec953c7d828f95a069e2cd2dd9847	Justin Berman	2026-05-13T09:38:54-07:00	Merge pull request #362 from j-berman/kv-include-opt-beta
+1431b186da4aba0e7669e75b03d8d81e253c5c39	Justin Berman	2026-05-13T09:38:22-07:00	Merge pull request #371 from j-berman/fix-rpc-unified-outputs-beta
+853bf3465dc8763bdddee5bdd3041d298cc22ade	Justin Berman	2026-05-12T22:45:08-07:00	Merge pull request #364 from j-berman/fix-bootstrap-beta
+d3a1af23182bdb1207d58c7e987e2f421be4e521	j-berman	2026-05-12T15:06:05-07:00	Fix incorrect merge removed mutex
+065932909d36be3a9d9f6a3e9f7f24c95a8b1488	j-berman	2026-05-11T10:10:22-07:00	Bump RPC version major
+95d94b6632c0a0cc68f0bf76607c4b2c48b0d3ed	j-berman	2026-05-10T19:51:38-07:00	Fix RPC serialization of UnifiedOutputs
+d2eeda9f3cdcea0e829a3b70ed42e0ed608c38a6	Justin Berman	2026-05-08T18:22:13-07:00	Merge pull request #366 from j-berman/revert-breaking-merge
+2e6a01d64a40966eee2a872705b1bc0347bcd592	j-berman	2026-05-08T18:19:31-07:00	Revert to compatible req field
+a9757a0d2abbebf0af87d70137aa568a51aecf72	j-berman	2026-05-08T12:40:23-07:00	wallet2: fix bootstrap wallet sync
+3440cfd993a978552a16bc38276604c4f795eaa1	j-berman	2026-05-08T11:35:15-07:00	Daemon RPC: include optional KV serialize fields in resp
+f37ea2220bacedd544c91ebb0e282432a2eb2697	Justin Berman	2026-05-08T11:29:21-07:00	wallet: saner hf version validity check for FCMP++ (#350)
+390da3ffc4294b29ea7571e8d165475c6da98bb1	j-berman	2026-05-08T11:51:31-07:00	Fix sensitive txs revealed via RPC
+f1b54eb2a9fed42ad0e25848ea88c5568531a9ef	Navid Rahimi	2026-03-02T07:17:56+00:00	src: fix rpc limit Co-authored-by: jeffro256 <jeffro256@tutanota.com>
+61ded9f6d250b5b8492b29e6bed81408c8947f13	Justin Berman	2026-05-07T15:30:10-07:00	Merge master into `fcmp++-beta-stressnet` (#357)
+20dcf40570c356b13ce9446ec84cbb1b595abdcd	Jeffro	2026-05-01T13:04:30-05:00	Merge pull request #343 from j-berman/ruck-seed
+f7ea2ea420fbb6046ae4378706e6850de2c953a4	Jeffro	2026-05-01T12:45:04-05:00	Merge pull request #349 from j-berman/handle-untrusted-reopen-beta
+a6737c15afd734dc27fb043d196abd7608a3dd63	Justin Berman	2026-04-30T03:49:10+00:00	Merge pull request #351 from j-berman/prep-v0.19.0.0-beta.1.1
+c379d0646e017c035ed9080656ca351f99b91399	j-berman	2026-04-29T16:20:52-07:00	Prepare v0.19.0.0-beta.1.1
+366bdb6a9bde55503ecb5d2e4fbde03a1af61c85	j-berman	2026-04-29T15:14:47-07:00	wallet: handle first-time re-open legacy wallet w/no receives & untrusted daemon
+c4890571528b4fb94cf84fcec75be890b12a630e	Jeffro	2026-04-29T14:32:48-05:00	Merge pull request #341 from j-berman/rm-proof-len-table-beta
+e866a871a6f118f70fa594a70fc0fa855907642a	Jeffro	2026-04-29T14:29:30-05:00	Merge pull request #347 from jeffro256/fix_legacy_view_key_scan_invalid_point_beta
+cb4b67a90c22c4d571fea852d668d8c583846ca9	jeffro256	2026-04-29T13:35:59-05:00	carrot_core: return false on bad ECDH point during legacy scan
+7988da47c64f379121955c74c6d47a52312f49ee	j-berman	2026-04-28T12:08:03-07:00	Add @Rucknium seed node
+1bc7ed0d5c1e58d0eab451e6c14a505c05fb1ee9	Justin Berman	2026-04-28T18:13:33+00:00	Prepare beta stressnet v1.0 (#334)
+26ef7fa7d936c5243e6493f1a8ff6a896628b566	Justin Berman	2026-04-28T18:13:04+00:00	Merge pull request #342 from j-berman/ofrn-beta-seed
+ae316cd91e4e3c9d25cfa5be22c6f842fc785fd2	Justin Berman	2026-04-28T17:00:43+00:00	Merge pull request #324 from jeffro256/fcmp++-beta-fork
+9bf624ddc94dc3d6496884233aff2c9027bf7e4b	j-berman	2026-04-15T18:18:24-07:00	FCMP++: rm proof len table
+052030c833923d8ba988a3dbebcae24baffc6b8c	Justin Berman	2026-04-27T21:29:21+00:00	Merge pull request #338 from jeffro256/fix_arch_boost_errors_beta
+ad2efd2dc0cb10028d9e3621401641ea5387e650	tobtoht	2026-04-23T12:04:59+02:00	trezor: replace use of boost::is_base_of with std::is_base_of_v
+ee3f098871e9ecbb633554bccb9267b7ccba0673	Jeffro	2026-04-27T15:33:24-05:00	Merge pull request #337 from jeffro256/expected_derive_type_log_beta
+8d146c8eb5d9f1d5e702e69cfb29a4f5fe4532c6	jeffro256	2026-04-27T13:09:27-05:00	carrot_impl: fix addr derive type log spam
+134661e3ee25d692e29b9ed2daa13cf027a80989	j-berman	2026-04-24T11:12:54-07:00	Prepare beta stressnet v1.0
+8f55bcdc6f6006b7ee5dab5a0b10372f39832508	Justin Berman	2026-04-25T01:07:48+00:00	Merge pull request #333 from j-berman/update-for-latest-fcmp++-beta
+0fb525546418fb68bc18d5d73fd6fc20b4141e17	j-berman	2026-04-24T08:45:04-07:00	Update FCMP++ max tx weight & FCMP++ proof bins
+f00ab809cfbf38fecc7f380642713968b843cba7	Justin Berman	2026-04-24T15:28:58+00:00	Merge pull request #331 from tobtoht/fix_guix
+07b0016b56e889cbbeb9d84d1cee34309fbfddc8	tobtoht	2026-04-24T12:52:54+02:00	beta: fix guix builds
+ae785173f23d191c5df2264b321dc2c56e1a3d6d	j-berman	2026-04-23T16:29:02-07:00	Set latest RUST_DEPS_HASH
+70dcd3211931114bd94c140e085bf4e6912c5daf	jeffro256	2026-04-21T01:25:58-05:00	hardforks: set beta stressnet v17/v18 fork height
+bbb3a824e395926304942f1b92b249a53d2baeeb	Justin Berman	2025-11-03T13:31:42-08:00	Update src/cryptonote_core/blockchain.cpp
+a027d12bac07b866eb973adf64c033e4d523bb35	j-berman	2025-10-30T08:15:41-07:00	tx pool: don't drop cxns relaying key images spent in chain
+3e36e7ae6eadd163795ae225016908da99aa4e8e	j-berman	2025-12-11T10:50:59-08:00	Prevent inaccurate missing spans when adding a block
+e34a9fbbfc5dade8a8c998a62d3f644898b103e6	j-berman	2025-10-01T12:13:58-07:00	Rm version validity check for stressnet
+0956dc6eec5feff5a2fe56d2d2b12ed3287564e5	jeffro256	2026-03-10T08:44:00-06:00	cryptonote_core: reduce long-term block window for Beta [STRESSNET]
+5e41746d396b35a5aaa75a18bc606bb93042d269	Rucknium	2024-06-21T14:57:46+00:00	Peer ban duration to 2 minutes
+e2eb94c25d8c3dbaad1f8dd25dccaa6c9fe1a90d	tobtoht	2026-03-09T21:25:01+01:00	guix: bump time-machine to 4a507aa8c0a579d150267d81ab4013189a7ec505
+1767d099d76dbd28e06f5c694ac10ece403f4b51	tobtoht	2024-12-12T14:44:16+01:00	Bootstrappable FCMP++
+31bb170676cca9190966c1230b565e06adf36072	jeffro256	2026-03-10T08:16:12-06:00	p2p: change default p2p connections per IP to 10 [STRESSNET]
+b17465854bfb631e476dda404a9b85c8eeb02f81	Jeffro	2026-04-23T16:53:23-05:00	Merge pull request #329 from jeffro256/fix_bc_util_args_fcmp++
+4ee7cb10c7b82388e3217419a93b1100be68a1f6	Jeffro	2026-04-23T16:53:10-05:00	Merge pull request #330 from j-berman/latest-lib-rd2
+38f3a560894c17bbcdde9b32f1d3569c781ea240	j-berman	2026-04-23T13:19:10-07:00	Use latest round of changes to FCMP++ lib
+40060f76fab6fbdbd0b9b69c26e99b6bca1f9851	jeffro256	2026-04-22T00:27:53-05:00	blockchain_utilities: fix --data-dir option
+fa8307eef2a152d202b3a9ce760e16d45fc66e24	Jeffro	2026-04-21T20:00:48-05:00	Merge pull request #318 from jeffro256/carrot_core_ssl_x25519
+a06a5a666b593b541a9217776149617ba5cfd7e6	jeffro256	2026-04-15T10:42:10-05:00	carrot_core: test ECDH convergence with OpenSSL
+7f8bfec1eb73fdf9bc4239ef947dfc2308c7a079	Jeffro	2026-04-21T19:56:04-05:00	Merge pull request #328 from jeffro256/fcmp++-transfer-selected-check
+e167ef6df458d29d2205ca6cfdfe1221fa301eb5	Justin Berman	2026-04-21T23:11:31+00:00	Merge pull request #325 from jeffro256/beta_func_test_fee_estim
+8d9710b96694e7364c5f66128d7c37759478d086	jeffro256	2026-04-21T16:27:28-05:00	wallet: add fork checks to wallet2::transfer_selected{_rct}
+53ebe2d9522dc35d50fc128124f49ff135c20c73	Jeffro	2026-04-21T15:52:53-05:00	Merge pull request #327 from jeffro256/carrot_core_whitespace
+cc4306ea638d704f8ec5b512e56f1b7de722323c	jeffro256	2026-04-21T14:57:12-05:00	tests: fix linking issue for `unit_tests::data_dir` variable
+20baa3cabc3d333bc2cffc60240c40f64d60b3f5	jeffro256	2026-04-21T15:07:52-05:00	carrot: remove trailing whitespace
+4a2c23a31be5718ea39ca873e7d0483315aca9eb	jeffro256	2026-04-21T13:52:01-05:00	beta: fix functional tests base fee estimate
+f05d31554a1fa7785d0e11fada183c45d3defd9e	Jeffro	2026-04-21T14:26:02-05:00	Merge pull request #217 from jeffro256/cli_wallet_pid_recv_warn
+855740e6ab758844153c830488cf7c6167127f9b	Jeffro	2026-04-21T14:16:18-05:00	Merge pull request #326 from jeffro256/fcmp++-zmq-pub-fixes
+54e5e2a18753b293797a32717674edcd6a9cd64e	jeffro256	2025-11-05T13:21:22-06:00	simplewallet: fix payment ID false positive on Carrot receive
+2f24c014faf7477c011acbaef73c10b4263e2264	j-berman	2026-04-15T16:42:29-07:00	tx_pool: notify txpool event when stem bumps to fluff
+ae43523d5fd0467e7ca52176b95f59d9a65a359f	Lee Clagett	2026-03-06T15:55:26-05:00	Fix ZMQ-PUB reporting of mempool txes that were initially in stem phase
+a8d12f846801187960dd4f5d1487fc20af84ea31	Jeffro	2026-04-21T00:12:44-05:00	Merge pull request #320 from j-berman/max-tx-weight
+573108e3529235415d33b1bd396f5eff5b835d4c	Jeffro	2026-04-21T00:12:32-05:00	Merge pull request #321 from j-berman/bump-tx-ref-weight
+1e46bf780070cce3730a57a1e0707290a76b6502	Justin Berman	2026-04-21T03:53:58+00:00	Merge pull request #323 from j-berman/n-layers-u8
+d3bbf42b6ace7c1afa0daa4ac9f08bc63067c028	j-berman	2026-04-16T11:43:39-07:00	n_tree_layers is safe as a uint8_t, varint not necessary
+280968d435cd6a1d1779d2c51bbc677d8a7bbe2d	j-berman	2026-04-13T19:41:38-07:00	Fix max tx weight limit for FCMP++ txs
+2dd36b1f84414f27391b5f7c0bb39e14e6c5b700	j-berman	2026-04-15T17:25:32-07:00	Bump FCMP++ reference tx weight as a result of larger proofs
+a11520817af9a5712f8fe2df1ce1a49cdcf58597	Jeffro	2026-04-20T22:41:26-05:00	Merge pull request #319 from j-berman/use-latest-fcmp++
+2d7b15b906cf424b9e891562172a54a3520f32bc	j-berman	2026-04-20T18:20:39-07:00	@jeffro256 comment
+344ce9e306bd1523b4574d1e27ead01f639cdffa	j-berman	2026-04-20T18:16:39-07:00	Revert "Use older versions of crates so rust 1.69.0 works"
+d7702ca5a4e7aef5a95a975cec07d5ec8b9570f1	j-berman	2026-04-16T11:29:58-07:00	Rm stray filesystem addition
+8fc6bced9a461fb2380b803122180258fb4d3822	j-berman	2026-04-16T11:27:49-07:00	@jeffro256 review comments
+f625e444c903f573666cce53af4b7e9591eaf9fb	j-berman	2026-04-15T08:09:10-07:00	Use upstream monero-oxide lib
+e7fb6ab2c46795c3fbb75f2d243dfd52b461f860	j-berman	2026-04-14T20:15:52-07:00	Use older versions of crates so rust 1.69.0 works
+6f88321a36c473940f4db5eac04c7db5aec680a6	j-berman	2026-04-14T19:04:16-07:00	More tests for benchmarking FCMP++ verification
+fe5ca416935cd9de2f0b377826fde13837ed76c7	j-berman	2026-04-14T19:01:42-07:00	Bin pack FCMP++ batch verification
+97ef16d762f5b1cb02abd28441f0ab232258ceab	j-berman	2026-04-13T15:14:54-07:00	Benchmark FCMP++ with latest fix to GBP's applied
+2ae0180f1733c61a7f851c43c7454e6ed17f4d7a	j-berman	2026-04-13T15:09:14-07:00	Benchmark FCMP++ verification (using lib w/latest alpha optimizations)
+4b29deecf46ce49dcdca53343764ac9bf7eec163	tobtoht	2026-04-16T10:41:38+02:00	ci: MSRV 1.69 -> 1.93
+b35a83146723c110e215ad01a947de3f0b197d89	j-berman	2026-04-20T16:28:23-07:00	Fix rebase
+90e2e73494df46a0b379a9089fd25dfce8df4ef4	j-berman	2025-10-24T00:50:02-05:00	FCMP++/Carrot mega commit [4/20/26]
+529fe13d21f20b563d3d227deaee402d3c2a5f17	Navid Rahimi	2026-03-02T08:07:23+00:00	tx relay v2: rework tx request management and relay logic

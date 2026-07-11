@@ -1,0 +1,22 @@
+228b9b7f51c3bb2a16c4c38dbaf847e95db01f81	Jeffro	2026-07-10T13:54:38-05:00	Merge pull request #429 from jeffro256/carrot_impl_doxygenify
+499d72bd8429b6f0b39d3b97c1fc1fac2ee79035	Jeffro	2026-07-10T13:54:16-05:00	Merge pull request #428 from jeffro256/carrot_doxygenify
+90a6bb5decd71955fdd6d02c42846b70c06c0b5a	jeffro256	2026-07-08T15:16:09-05:00	carrot_core: Doxygen-ify docstrings
+34fd686ec7d7b372718472690289e337a1698be7	jeffro256	2026-07-09T08:20:15-05:00	carrot_impl: Doxygen-ify docstrings
+922242cfde80045836cca1ed098a83fc378eec0d	Jeffro	2026-07-08T16:25:52-05:00	Merge pull request #425 from jeffro256/legacy_deriv_ident
+deca3975c79eb3779bb2fb555a0685ac7e4b3614	jeffro256	2026-07-07T17:17:38-05:00	scanning_tools: backwards-compatible invalid ECDH repr
+a601fe8219c1631fe5ef49d8148aae7148674a16	Jeffro	2026-07-06T18:20:29-05:00	Merge pull request #423 from jeffro256/fix_view_balance_signable_tx_hash_dev
+cb30932e11cfdad53b21e33a55c23e4c618e72d2	jeffro256	2026-07-06T13:30:49-05:00	carrot_impl: fix new key hierarchy signable tx hash in spend device
+6abe7d824eab49fd90993bab0cb087f0cd7977d4	Jeffro	2026-07-01T12:23:53-05:00	Merge pull request #416 from jeffro256/carrot_core_ukoe_cleanup
+773c1989e27594bb8d4c560249b5f2c7dc3823ae	Jeffro	2026-07-01T10:31:52-05:00	Merge pull request #417 from jeffro256/txout_to_carrot_v1_serial
+0745f83fe74c9aa68ec2322252bd716cee287b1d	jeffro256	2026-06-20T14:10:02-05:00	cryptonote_basic: have out_to_carrot_v1 replace out_to_scripthash instead
+749bcb1443402660c57058670eb842b67b5cc6a1	jeffro256	2026-06-20T10:47:54-05:00	carrot_core: @UkoeHB cleanup review
+d6f2fd768c33ff1cc453b8f91d9c14b275324510	Jeffro	2026-06-09T17:40:44-05:00	Merge pull request #412 from jeffro256/fix_batch_inv_overlap
+f1a0446a9dad286db3b38237f0407058d6e01bbc	Jeffro	2026-06-09T17:40:23-05:00	Update src/crypto/crypto-ops.c
+0e420a8f5754ecb57a4448441e25d2a79480916a	jeffro256	2026-06-08T16:39:08-05:00	crypto: fix batch invert overlap assertion
+7a715e4788637e2731631c36d5b74d57fb99c307	Jeffro	2026-06-06T02:04:27-05:00	Merge pull request #404 from jeffro256/carrot_core_rm_ringct
+bc1c1c50f63fe592374efe14fa0553d2ca83240a	jeffro256	2026-05-24T01:40:15-05:00	carrot_impl: refactor for carrot_core ringct refactoring
+5c736549a0666e03f6330e733986ff5a91a51e0a	jeffro256	2026-05-09T01:52:18-05:00	carrot_core: no ringct dependency and faster legacy sync
+ff35f66f1f707264efaac370a395de249753a0ce	Jeffro	2026-05-29T00:22:03-05:00	Merge pull request #406 from jeffro256/fix_out_type_print
+ac11871e30a1d156645a584b50ee5065f2e035ee	jeffro256	2026-05-27T13:25:32-05:00	cryptonote_basic: fix error message for wrong output type
+72dfc1819a2d6b3de58dc2db7bf73ee61dcefd8a	j-berman	2025-10-24T00:50:02-05:00	FCMP++/Carrot mega commit [5/28/26]
+e106b5eb40c07c6e6780f8b92cd5da8bf37830f7	Navid Rahimi	2026-03-02T08:07:23+00:00	tx relay v2: rework tx request management and relay logic

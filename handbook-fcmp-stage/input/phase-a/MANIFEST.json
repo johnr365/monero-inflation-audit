@@ -1,0 +1,64 @@
+{
+ "packet": "phase-a",
+ "target_pin": "228b9b7f51c3bb2a16c4c38dbaf847e95db01f81",
+ "stage_base": "f9fe258d117c3c43f2ad6828218a3cf4e88a0edf",
+ "beta_pin": "8ed2f782517db08bd6069517b7dcc2959b816e69",
+ "beta_base": "230de379498039b5ca229ab80d4dd04812bb33cd",
+ "monero_oxide": "0e438aed2cce5c0ab8a935916c1a89bb0077f97f",
+ "crypto_bigint": "78352771313f1e9b8e48abe5ce30d50d6bdd291d",
+ "generated_at": "2026-07-11T21:15:34Z",
+ "generator_revision": "6b97bd929ba62be7de373c07458f48fc21092a6f6f6759de3b9590d4586ee4aa",
+ "artifact_count": 10,
+ "artifacts": [
+  {
+   "path": "beta-commits.tsv",
+   "sha256": "c6f9196e9e655c7cca43cef988b367307663243b4586fb65f2fa0db9a70ab621",
+   "command": "bash input/tools/gen-phase-a.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "comparison-a.files.txt",
+   "sha256": "f48db8e1b7d21e9faad6afe14f950315f9bf688383cdb12363c5bccf39684796",
+   "command": "bash input/tools/gen-phase-a.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "comparison-a.name-status.txt",
+   "sha256": "a6ee0020c6ddffca4b2ee92aa356645ab7cad49486ff301f9a468d80792d8ec3",
+   "command": "bash input/tools/gen-phase-a.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "comparison-a.stat.txt",
+   "sha256": "2856a5abe226051a177a331c1e12c13030f0fcb141af9b75341eda70a35933b3",
+   "command": "bash input/tools/gen-phase-a.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "patch-ids.beta.tsv",
+   "sha256": "2fa8153569ba414cebcf692e32922f39c62941446709c4fe1d434a230a350c4e",
+   "command": "bash input/tools/gen-phase-a.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "patch-ids.stage.tsv",
+   "sha256": "c41494fac6e992f5a152ed4d083477fe3fde0afb0a8f7d9a4ed721e66a216a23",
+   "command": "bash input/tools/gen-phase-a.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "pins.json",
+   "sha256": "2cb87f092d2c9d365bfc0247e30a1680fe76a1b0b3b3f2b864b42bc0ac166d1c",
+   "command": "bash input/tools/gen-phase-a.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "range-diff.txt",
+   "sha256": "c8e1afc95dccccbc9d73cb5fc111173c028729760a71ad2128524a211e83b304",
+   "command": "bash input/tools/gen-phase-a.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "stage-commits.tsv",
+   "sha256": "e0d3ad29c89de373133fbe3607265d01165fb097d12c97a2beab20074ecd261d",
+   "command": "bash input/tools/gen-phase-a.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "symbol-inventory-opaque.json",
+   "sha256": "46e8f3aad92f653ae8c26a3862add5225d63e42b0da12e3632a9af0b4c485f59",
+   "command": "bash input/tools/gen-phase-a.sh  (see input/GENERATION.md; path-neutral)"
+  }
+ ]
+}

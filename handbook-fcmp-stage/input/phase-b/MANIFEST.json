@@ -1,0 +1,139 @@
+{
+ "packet": "phase-b",
+ "target_pin": "228b9b7f51c3bb2a16c4c38dbaf847e95db01f81",
+ "stage_base": "f9fe258d117c3c43f2ad6828218a3cf4e88a0edf",
+ "beta_pin": "8ed2f782517db08bd6069517b7dcc2959b816e69",
+ "beta_base": "230de379498039b5ca229ab80d4dd04812bb33cd",
+ "monero_oxide": "0e438aed2cce5c0ab8a935916c1a89bb0077f97f",
+ "crypto_bigint": "78352771313f1e9b8e48abe5ce30d50d6bdd291d",
+ "generated_at": "2026-07-11T21:15:34Z",
+ "generator_revision": "6b97bd929ba62be7de373c07458f48fc21092a6f6f6759de3b9590d4586ee4aa",
+ "artifact_count": 25,
+ "artifacts": [
+  {
+   "path": "beta-target-material/B-OXIDE-SOUND-CORE-resolution.md",
+   "sha256": "fd6d7e5a51b665de3c82a24c2f392ab2e61a53c4d43fd9b57b742767dc752f83",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/BLOCKERS.md",
+   "sha256": "41500952f65619afb0a369e7f7a13aaaf70bf339c7c48348e564899cd7e0d895",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/FINAL-STATUS.md",
+   "sha256": "37bd6c2b04b95d3b63513f3fee3781417f17718949d4c47e8e6aef01733572b3",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/HANDOFF.md",
+   "sha256": "da80a273c9098b6a6f3870cb5b602db48a7fa2451c5625a145efed51e77e205e",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/README.md",
+   "sha256": "c8558327880a029163f6d08115d21bcdb8c30eaac333f24ab572245e529b7bef",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/T-COINBASE-leaf-commitment.md",
+   "sha256": "bd185557f3c3386db78152584a81da1b68fab21085cc4b0e83265360ae6b61e2",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/T-CURVETREE-DB-faithfulness.md",
+   "sha256": "a880d8baf576dac9e7e1638d5977d8dfef62fea5fe17b0c9e932ed75009e44e7",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/T-DS-keyimage-torsion.md",
+   "sha256": "1b76f295474b7d0f439f05006e925ef207aefc6dbd5563dc2747c3d28ac8b33a",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/T-FAST-checkpoint-skip.md",
+   "sha256": "fea196d09a5243b056c50fa4c733c89c6a5931aa2b28c8f2307b17cc7b6f24cf",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/T-HASHTOPOINT-keyimage-generator.md",
+   "sha256": "69ef768a57f5ec6b5918e1404f109b4679a031f8317406cfc297a1ef69f01b70",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/T-ISOG-isogeny-consts.md",
+   "sha256": "4287e98d8f65e82e30e3e9182e5b4d038c35c8af62d9f7be81976083d0d9ea49",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/T-OXIDE-SOUND-zk-core.md",
+   "sha256": "2535bc674d01095b924e14c629722754771b83197b9cabb20e28832c728bbca3",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/T-VERID-cache-soundness.md",
+   "sha256": "b257d5cd06218a579251c5de70358251cb40341678353135b41a33409e5f8bdf",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/T2-balance-binding.md",
+   "sha256": "4292e039883f25acce7122c49414286a940654f272f909950cb92a80718346c2",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/handbook-fcmp-delta/HANDOFF.md",
+   "sha256": "29e91ee0c58b09def9c3a8aa0f269a45e1b3c49d639460c9ad591158e6509f8c",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/handbook-fcmp-delta/README.md",
+   "sha256": "4142895ecfe3870c15653b3487eb609c1dc5fb3875a8dfa33eaa8b19ed70edd0",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/handbook-fcmp-delta/component-diff.md",
+   "sha256": "88b569a4acc95a5f11c089ed0fde264c5517bc1f0ba58885b49c4a7e61ecc3db",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/handbook-fcmp-delta/consensus-delta.md",
+   "sha256": "45012aee71ef44f085880527f1e3e7fbd5f07d22f9deb6ef9afcf238dcb45b8c",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/handbook-fcmp-delta/cross-scheme-spent-set.md",
+   "sha256": "b18216e1266efe1f14829a88ae08edfb3a8d837ebceaf317ca5f238243f70362",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/handbook-fcmp-delta/diff-base.md",
+   "sha256": "c2ade87803327c767823965af612dea034227bca1945e89efd199df7c4014efd",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/handbook-fcmp-delta/inflation-inspection-plan.md",
+   "sha256": "dbbb2c7b51a518823e0105651adaa41d241fd447cae157db950b624af2b45924",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/handbook-fcmp-delta/interfaces.md",
+   "sha256": "f5ade52b164f25ac23daede8125be431378d459ef8ca7fe25a76878fd8ca95ed",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/handbook-fcmp-delta/invariant-regression.md",
+   "sha256": "6a648373208f8e5d13d583e066e0a8d709cc4fa11bb85ea59cf5cf281fe0a729",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "beta-target-material/handbook-fcmp-delta/open-questions.md",
+   "sha256": "c616a48a004d6cab9258b12678fa7cf26271b5767c94307724a5ac4891ab4017",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  },
+  {
+   "path": "coverage-owner-crosswalk.json",
+   "sha256": "3b330ce626830a02d67597cde6d23ece463832610f47aedb4eebea5d53a4f12e",
+   "command": "bash input/tools/gen-phase-b.sh  (see input/GENERATION.md; path-neutral)"
+  }
+ ]
+}
