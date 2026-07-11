@@ -14,6 +14,10 @@
 #   fcmp                The heavier, read-the-docs path for the FCMP++ evidence
 #                       (fcmp-audit/). Clones the seraphis-migration fork + the
 #                       off-tree monero-oxide proof crypto into $STAGING.
+#   fcmp-stage          The FCMP++ stage follow-up audit (fcmp-stage-audit/).
+#                       Same seraphis-migration fork at the frozen fcmp++-stage tip
+#                       ($STAGE_PIN) + the (unchanged) monero-oxide crypto. Additive;
+#                       does not disturb the 'fcmp' beta.2.0 pin.
 #
 # Nothing here touches any live Monero network. Cloning public source is zero-risk
 # per DISCLOSURE.md. No build is performed; the audit itself was static source reading.
@@ -32,6 +36,8 @@ FCMP_FORK_PIN="8ed2f782517db08bd6069517b7dcc2959b816e69"       # v0.19.0.0-beta.
 FCMP_BASE_PIN="230de379498039b5ca229ab80d4dd04812bb33cd"       # diff BASE (v0.18.0.0-1468)
 OXIDE_PIN="0e438aed2cce5c0ab8a935916c1a89bb0077f97f"           # monero-oxide (movable Cargo git rev)
 BIGINT_PIN="78352771313f1e9b8e48abe5ce30d50d6bdd291d"          # kayabaNerve/crypto-bigint, branch c-repr
+STAGE_PIN="228b9b7f51c3bb2a16c4c38dbaf847e95db01f81"           # fcmp++-stage tip @ 2026-07-10 (frozen TARGET)
+STAGE_BASE_PIN="f9fe258d117c3c43f2ad6828218a3cf4e88a0edf"      # merge-base(stage, origin/master); diff BASE for the stage delta
 
 MODE="${1:-legacy}"
 
@@ -93,16 +99,50 @@ EOF
     entrypoints
     ;;
 
+  fcmp-stage)
+    echo "== fcmp-stage bootstrap (read-the-docs repro) into STAGING=$STAGING =="
+    mkdir -p "$STAGING"
+    # fork (full C++ tree at the frozen fcmp++-stage tip). fcmp++-stage is rebased
+    # frequently, so we cite the frozen commit object, never the branch name.
+    if [ ! -d "$STAGING/monero-fcmp-stage/.git" ]; then
+      git clone https://github.com/seraphis-migration/monero "$STAGING/monero-fcmp-stage"
+    fi
+    git -C "$STAGING/monero-fcmp-stage" fetch origin
+    git -C "$STAGING/monero-fcmp-stage" checkout --detach "$STAGE_PIN"
+    git -C "$STAGING/monero-fcmp-stage" submodule update --init --recursive || true
+    # off-tree proof crypto (unchanged vs beta.2.0 - reuse the same clone/pin)
+    if [ ! -d "$STAGING/monero-oxide/.git" ]; then
+      git clone --filter=blob:none https://github.com/monero-oxide/monero-oxide "$STAGING/monero-oxide"
+    fi
+    git -C "$STAGING/monero-oxide" checkout "$OXIDE_PIN"
+    echo "OK: stage @ $(git -C "$STAGING/monero-fcmp-stage" rev-parse --short HEAD), monero-oxide @ $(git -C "$STAGING/monero-oxide" rev-parse --short HEAD)"
+    cat <<EOF
+
+Notes:
+  - Frozen TARGET is $STAGE_PIN (fcmp++-stage tip @ 2026-07-10). Verify locally:
+    git -C "$STAGING/monero-fcmp-stage" cat-file -t $STAGE_PIN  # -> commit
+  - diff BASE (merge-base with origin/master) is $STAGE_BASE_PIN. Recompute to confirm:
+    git -C "$STAGING/monero-fcmp-stage" merge-base $STAGE_PIN origin/master
+  - The off-tree crypto is byte-identical to beta.2.0: Cargo.lock still pins
+    monero-oxide @ $OXIDE_PIN and crypto-bigint @ $BIGINT_PIN, so the soundness core
+    carries; only the C++<->Rust integration strands need re-checking at stage.
+  - Read-the-docs repro: the stage audit is static source reading, not a build.
+    Full design + safety in fcmp-stage-audit/ (and ~/fcmp-stage-audit-plan.md).
+EOF
+    entrypoints
+    ;;
+
   -h|--help)
     cat <<EOF
 Usage:
   scripts/bootstrap.sh            # legacy mode (default): clone monero at the legacy pin
   scripts/bootstrap.sh legacy
-  scripts/bootstrap.sh fcmp       # clone the FCMP++ fork + monero-oxide into \$STAGING
+  scripts/bootstrap.sh fcmp       # clone the FCMP++ beta.2.0 fork + monero-oxide into \$STAGING
+  scripts/bootstrap.sh fcmp-stage # clone the FCMP++ stage fork @ $STAGE_PIN + monero-oxide into \$STAGING
 Environment overrides: REPO, STAGING
 EOF
     ;;
 
   *)
-    echo "unknown mode: $MODE (use 'legacy', 'fcmp', or --help)"; exit 2 ;;
+    echo "unknown mode: $MODE (use 'legacy', 'fcmp', 'fcmp-stage', or --help)"; exit 2 ;;
 esac

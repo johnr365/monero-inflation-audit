@@ -101,8 +101,15 @@ proof of correctness.
 
 ```sh
 scripts/bootstrap.sh legacy      # clone monero @ the legacy pin into ./monero (gitignored)
+scripts/bootstrap.sh fcmp        # clone the FCMP++ beta.2.0 fork + monero-oxide into $STAGING
+scripts/bootstrap.sh fcmp-stage  # clone the FCMP++ stage fork @ 228b9b7f + monero-oxide into $STAGING
 scripts/prepublish-check.sh      # the safety gate (a fork should run it before pushing too)
 ```
+
+The `fcmp-stage` mode fetches the source for the **FCMP++ stage follow-up** — a
+delta-focused re-audit against the frozen `fcmp++-stage` tip `228b9b7f`, run as two
+independent model passes. It is in progress; its results are not yet part of this
+published record.
 
 **Non-Claude operators: start from [`PORTING.md`](PORTING.md), not `loop-prompt.txt`.**
 The `loop-prompt.txt` files are the *historical Claude Code operator prompts*; a
