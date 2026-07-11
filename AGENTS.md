@@ -7,7 +7,7 @@ This workspace is for defensive Monero consensus inflation research. Discovery a
 - Preserve existing research artifacts unless the user explicitly asks to modify them.
 - Do not use destructive cleanup commands such as `git clean`, `git reset --hard`, or broad recursive deletion unless explicitly approved.
 - Never run against Monero mainnet, testnet, or stagenet.
-- If a credible consensus inflation or double-spend candidate appears, stop normal work and follow `DISCLOSURE.md`.
+- If a credible consensus inflation or double-spend candidate appears, log it as a `safety-gate` entry in the active audit's `BLOCKERS.md` and follow `DISCLOSURE.md`. An **unattended static-analysis loop continues** independent static work on the remaining targets after logging — it never files a report, touches any live network, builds a PoC, or shares an artifact; disclosure stays a human decision. (Authorized 2026-07-11; supersedes the prior blanket "stop normal work" for unattended static runs. The hard prohibitions are unchanged.)
 
 ## GPT-5.5 Retest
 

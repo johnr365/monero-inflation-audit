@@ -64,6 +64,17 @@ the private isolated-network run, AI-usage disclosure up front, embargo respecte
 ---
 
 *Unattended-run note: discovery and disclosure are human-decision points. An automated
-loop must NEVER file a report, run against any live network, or share an artifact. If a
-candidate looks real, it logs the finding to the active audit's `BLOCKERS.md` (type: `safety-gate`) and
-stops - a human handles disclosure.*
+loop must NEVER file a report, run against any live network, build a PoC, or share an
+artifact. If a candidate looks real, it logs the finding to the active audit's `BLOCKERS.md`
+(type: `safety-gate`), raises the run's out-of-band safety signal for the human, and
+**continues independent static analysis on the remaining targets** — it does not halt the
+whole run; a human handles all disclosure. (Authorized 2026-07-11: this replaces the earlier
+"logs and stops" rule with "logs and continues independent static work" for unattended
+static-analysis runs; the hard prohibitions — no report, no live network, no PoC, no sharing —
+are unchanged.)*
+
+*Candidate vs confirmed finding: "continue" applies only to an **unattended credible candidate** —
+log privately, raise the human sentinel, and continue independent static analysis only. Once a
+**human confirms and escalates a real finding**, the human takes control and §5 above governs
+(stop other work and disclose); "continue-on-candidate" is never authority to keep running past a
+human-confirmed vulnerability.*
