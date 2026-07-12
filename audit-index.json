@@ -1,11 +1,13 @@
 {
   "$schema": "./audit-index.schema.json",
-  "generated": "2026-07-10",
+  "generated": "2026-07-12",
   "pins": {
     "legacy": "101e607139dd26e1b58006ac1d4b9c86b8c7c418",
     "fcmp_fork": "8ed2f782517db08bd6069517b7dcc2959b816e69",
     "fcmp_base": "230de379498039b5ca229ab80d4dd04812bb33cd",
-    "monero_oxide": "0e438aed2cce5c0ab8a935916c1a89bb0077f97f"
+    "monero_oxide": "0e438aed2cce5c0ab8a935916c1a89bb0077f97f",
+    "fcmp_stage": "228b9b7f51c3bb2a16c4c38dbaf847e95db01f81",
+    "fcmp_stage_base": "f9fe258d117c3c43f2ad6828218a3cf4e88a0edf"
   },
   "claims": [
     {
@@ -1176,6 +1178,118 @@
       "qualification": "external proof/audit evidence required; a known-open community/MRL item, not a bug and not a discovery of this project.",
       "source_pin": "8ed2f782517db08bd6069517b7dcc2959b816e69",
       "artifact_anchor": "fcmp-audit/B-OXIDE-SOUND-CORE-resolution.md:29",
+      "source_anchor": {
+        "ref": "monero-oxide@0e438aed",
+        "path": "crypto/fcmps/ec-gadgets/src/dlog.rs",
+        "line": 525
+      }
+    },
+    {
+      "id": "STAGE-Target1-cross-scheme",
+      "phase": "fcmp-stage",
+      "statement": "At the stage tip the FCMP++ linking tag is still the legacy key image on a unified spent-set, so cross-scheme spent-set replay stays designed out.",
+      "verdict": "closed-negative",
+      "invariants": ["I1"],
+      "qualification": "reconciled from two independent blind passes (Claude explicit strand; Codex implicit via T-DS + fork-boundary hypothesis); designed-out property unchanged at stage.",
+      "source_pin": "228b9b7f51c3bb2a16c4c38dbaf847e95db01f81",
+      "artifact_anchor": "handbook-fcmp-stage/FINAL-STATUS.md:60"
+    },
+    {
+      "id": "STAGE-T2",
+      "phase": "fcmp-stage",
+      "statement": "At the stage tip the FCMP++ balance binding has no commitment-desync path; the exact pseudo-out bytes consensus sums are the proven tree-member commitment.",
+      "verdict": "refuted",
+      "invariants": ["I6"],
+      "qualification": "both passes refuted; residual per-proof ZK soundness deferred to STAGE-T-OXIDE-SOUND-CORE; release/RC revalidation pending.",
+      "source_pin": "228b9b7f51c3bb2a16c4c38dbaf847e95db01f81",
+      "artifact_anchor": "handbook-fcmp-stage/FINAL-STATUS.md:61"
+    },
+    {
+      "id": "STAGE-T-DS",
+      "phase": "fcmp-stage",
+      "statement": "At the stage tip every spent-key insertion is preceded by an unconditional prime-order key-image check, so a torsion alias cannot enter the spent set as a second representation.",
+      "verdict": "refuted",
+      "invariants": ["I1", "I2"],
+      "qualification": "both passes refuted; checkpoint fast path delegated to STAGE-T-FAST.",
+      "source_pin": "228b9b7f51c3bb2a16c4c38dbaf847e95db01f81",
+      "artifact_anchor": "handbook-fcmp-stage/FINAL-STATUS.md:62"
+    },
+    {
+      "id": "STAGE-T-ISOG",
+      "phase": "fcmp-stage",
+      "statement": "At the stage tip the Wei25519 isogeny-map constants remain correct and dep-pinned unchanged; the torsion path is present and key-image-backstopped.",
+      "verdict": "refuted",
+      "qualification": "both passes refuted; constants live in dep-pinned monero-oxide @0e438aed (unchanged vs beta); torsion_check_vartime lacks published academic review (fail-safe).",
+      "source_pin": "228b9b7f51c3bb2a16c4c38dbaf847e95db01f81",
+      "artifact_anchor": "handbook-fcmp-stage/FINAL-STATUS.md:63"
+    },
+    {
+      "id": "STAGE-T-VERID",
+      "phase": "fcmp-stage",
+      "statement": "The stage verification-ID cache binds the full transaction hash and the freshly resolved current tree root and is minted only after success, so it cannot skip a differing transaction.",
+      "verdict": "refuted",
+      "qualification": "both passes refuted; release/RC revalidation pending.",
+      "source_pin": "228b9b7f51c3bb2a16c4c38dbaf847e95db01f81",
+      "artifact_anchor": "handbook-fcmp-stage/FINAL-STATUS.md:64"
+    },
+    {
+      "id": "STAGE-T-FAST",
+      "phase": "fcmp-stage",
+      "statement": "At the stage tip the wholesale checkpoint proof-skip stays reachable only for blocks matching baked checkpoints; the tip beyond checkpoint range is always fully verified.",
+      "verdict": "refuted",
+      "invariants": ["I7"],
+      "qualification": "both passes refuted; rests on the honest-binary/deployment assumption.",
+      "source_pin": "228b9b7f51c3bb2a16c4c38dbaf847e95db01f81",
+      "artifact_anchor": "handbook-fcmp-stage/FINAL-STATUS.md:65"
+    },
+    {
+      "id": "STAGE-T-COINBASE",
+      "phase": "fcmp-stage",
+      "statement": "At the stage tip every coinbase/leaf transparent commitment is the verifier-recomputed deterministic value bounded by the block reward, not an attacker knob.",
+      "verdict": "refuted",
+      "invariants": ["B1"],
+      "qualification": "both passes refuted; release/RC revalidation pending.",
+      "source_pin": "228b9b7f51c3bb2a16c4c38dbaf847e95db01f81",
+      "artifact_anchor": "handbook-fcmp-stage/FINAL-STATUS.md:66"
+    },
+    {
+      "id": "STAGE-T-CURVETREE-DB",
+      "phase": "fcmp-stage",
+      "statement": "At the stage tip consensus depends only on the block-header-bound tree root; live, import, migration, and rollback share ordered leaf derivation, so DB divergence fails closed.",
+      "verdict": "refuted",
+      "invariants": ["I3"],
+      "qualification": "both passes refuted; tree code changed at stage and was revalidated; deep trim/reorg faithfulness + release/RC revalidation pending.",
+      "source_pin": "228b9b7f51c3bb2a16c4c38dbaf847e95db01f81",
+      "artifact_anchor": "handbook-fcmp-stage/FINAL-STATUS.md:67"
+    },
+    {
+      "id": "STAGE-T-HASHTOPOINT",
+      "phase": "fcmp-stage",
+      "statement": "At the stage tip the key-image-generator hash-to-point selector remains a pure function of the immutable output variant, fixed by consensus at tree build.",
+      "verdict": "refuted",
+      "invariants": ["I2"],
+      "qualification": "both passes refuted; future output variants must remain exhaustive.",
+      "source_pin": "228b9b7f51c3bb2a16c4c38dbaf847e95db01f81",
+      "artifact_anchor": "handbook-fcmp-stage/FINAL-STATUS.md:68"
+    },
+    {
+      "id": "STAGE-T-OXIDE-SOUND-FFI",
+      "phase": "fcmp-stage",
+      "statement": "The stage C++/Rust FCMP++ integration is refuted: the tx-supplied n_tree_layers is bounded, bound to the proof byte-length, and checked against the node-authoritative tree root.",
+      "verdict": "refuted",
+      "invariants": ["I5"],
+      "qualification": "both passes refuted (SPLIT from T-OXIDE-SOUND: integration strand); depends on STAGE-T-OXIDE-SOUND-CORE (external, open).",
+      "source_pin": "228b9b7f51c3bb2a16c4c38dbaf847e95db01f81",
+      "artifact_anchor": "handbook-fcmp-stage/FINAL-STATUS.md:69"
+    },
+    {
+      "id": "STAGE-T-OXIDE-SOUND-CORE",
+      "phase": "fcmp-stage",
+      "statement": "Per-proof ZK soundness of the divisor-dlog gadget composed with Generalized Bulletproofs and IPA is not source-decidable; the stage dependency pins are byte-identical to beta, so B-OXIDE-SOUND-CORE carries forward unchanged and still open.",
+      "verdict": "missing-input",
+      "qualification": "external proof/audit evidence required; dep pins (monero-oxide 0e438aed + crypto-bigint 78352771) byte-identical to beta B-OXIDE-SOUND-CORE; labelled 'open' by one pass and 'missing-input' by the other; not a bug and not a discovery of this project.",
+      "source_pin": "228b9b7f51c3bb2a16c4c38dbaf847e95db01f81",
+      "artifact_anchor": "handbook-fcmp-stage/FINAL-STATUS.md:70",
       "source_anchor": {
         "ref": "monero-oxide@0e438aed",
         "path": "crypto/fcmps/ec-gadgets/src/dlog.rs",

@@ -24,7 +24,9 @@
         "legacy": { "type": "string" },
         "fcmp_fork": { "type": "string" },
         "fcmp_base": { "type": "string" },
-        "monero_oxide": { "type": "string" }
+        "monero_oxide": { "type": "string" },
+        "fcmp_stage": { "type": "string", "description": "FCMP++ stage follow-up audit subject (fcmp++-stage tip)." },
+        "fcmp_stage_base": { "type": "string", "description": "FCMP++ stage diff base (merge-base with master)." }
       }
     },
     "claims": {
@@ -52,7 +54,8 @@
             "legacy-phase-4",
             "legacy-phase-5-6",
             "legacy-invariant",
-            "fcmp"
+            "fcmp",
+            "fcmp-stage"
           ]
         },
         "statement": {
