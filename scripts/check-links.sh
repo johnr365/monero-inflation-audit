@@ -24,7 +24,13 @@ if [ $# -ge 1 ]; then
 else
   ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || { echo "not inside a git repo; pass a directory to check"; exit 2; }
   cd "$ROOT"
-  mapfile -t MDS < <(git ls-files '*.md')
+  # The FCMP++ stage factual packets (input/phase-a, input/phase-b) are byte-faithful
+  # snapshots whose integrity is pinned by their MANIFEST.json (and recorded verbatim
+  # by both sealed run manifests). Their internal relative links mirror the SOURCE
+  # tree layout, not this repo's, and must NOT be repointed (that would change the
+  # packet hash and falsify the audit provenance). They are therefore out of scope
+  # for repo-navigation link checking.
+  mapfile -t MDS < <(git ls-files '*.md' | grep -vE '^handbook-fcmp-stage/input/phase-[ab]/')
 fi
 
 rc=0

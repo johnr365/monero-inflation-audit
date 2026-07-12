@@ -41,9 +41,13 @@ continued by AI — including future, more capable models.
   model generation.
 
 > **Defensive research only.** Never test against Monero's public networks or
-> publish a suspected live vulnerability. If review produces a credible inflation
-> or double-spend candidate, stop and follow [`DISCLOSURE.md`](DISCLOSURE.md) and
-> [`SECURITY.md`](SECURITY.md) for private reporting.
+> publish a suspected live vulnerability. In **human-operated review**, a credible
+> inflation or double-spend candidate means **stop** and follow
+> [`DISCLOSURE.md`](DISCLOSURE.md) and [`SECURITY.md`](SECURITY.md) for private
+> reporting. An **unattended loop** instead **logs** the candidate and continues
+> independent *static* work (never a network touch or PoC) per the committed policy
+> in [`AGENTS.md`](AGENTS.md)/[`DISCLOSURE.md`](DISCLOSURE.md); the hard stop is a
+> **human-confirmed** finding, at which point disclosure is a human task.
 
 ## Start here
 
@@ -53,6 +57,7 @@ continued by AI — including future, more capable models.
 | Verify individual conclusions | [`audit-index.json`](audit-index.json) and [`legacy-audit/audit/replay-queue.md`](legacy-audit/audit/replay-queue.md) |
 | Understand the consensus surface | [`handbook/README.md`](handbook/README.md) and [`handbook/index.md`](handbook/index.md) |
 | Follow the FCMP++ delta review | [`handbook-fcmp-delta/README.md`](handbook-fcmp-delta/README.md) → [`fcmp-audit/FINAL-STATUS.md`](fcmp-audit/FINAL-STATUS.md) |
+| See the FCMP++ stage follow-up result | [`handbook-fcmp-stage/FINAL-STATUS.md`](handbook-fcmp-stage/FINAL-STATUS.md) (two independent blind passes, reconciled) |
 | Continue where the audit left off | [`legacy-audit/STATE.md`](legacy-audit/STATE.md) (resume capsule) → [`legacy-audit/LOG.md`](legacy-audit/LOG.md) tail |
 | Run the blind clean-room path | [`legacy-audit/gpt-5.5-retest/README.md`](legacy-audit/gpt-5.5-retest/README.md) |
 | Continue with a non-Claude system | [`PORTING.md`](PORTING.md) |
@@ -81,6 +86,9 @@ The audit is pinned to a snapshot and its value decays as Monero evolves past th
 - **FCMP++ delta audit** → the `seraphis-migration/monero` fork `8ed2f782…`
   (`v0.19.0.0-beta.2.0`) + `monero-oxide 0e438aed…` (a *movable* Cargo rev; beta
   consensus is **not** frozen).
+- **FCMP++ stage follow-up** → the `fcmp++-stage` tip `228b9b7f…` against its master
+  merge-base `f9fe258d…` (293-file delta) + the same `monero-oxide 0e438aed…` (stage
+  `Cargo.lock` byte-identical to beta, so the beta soundness residual carries verbatim).
 
 The FCMP++ result is explicitly **qualified/incomplete**: one item stays open —
 `B-OXIDE-SOUND-CORE`, the per-proof ZK soundness of the divisor-dlog gadget +
@@ -90,12 +98,15 @@ settle. See [`fcmp-audit/FINAL-STATUS.md`](fcmp-audit/FINAL-STATUS.md).
 
 ## "Here is our reasoning — verify it," not "Monero is safe"
 
-Treat the negative result as a claim to check, not a conclusion to trust. The
-single source of truth for evidence is the **assumption-ledger**
-(`legacy-audit/audit/assumption-ledger.md`);
-[`legacy-audit/FINDINGS.md`](legacy-audit/FINDINGS.md) is the prose synthesis and
-keeps its own hedge up front: the audit is a point-in-time clean negative, not a
-proof of correctness.
+Treat the negative result as a claim to check, not a conclusion to trust. Each
+audit keeps its own evidence record: the **assumption-ledger**
+(`legacy-audit/audit/assumption-ledger.md`) for the legacy RingCT audit (with
+[`legacy-audit/FINDINGS.md`](legacy-audit/FINDINGS.md) as its prose synthesis), the
+FCMP++ beta [`fcmp-audit/FINAL-STATUS.md`](fcmp-audit/FINAL-STATUS.md), and the stage
+follow-up [`handbook-fcmp-stage/FINAL-STATUS.md`](handbook-fcmp-stage/FINAL-STATUS.md);
+the machine-readable [`audit-index.json`](audit-index.json) indexes the legacy and
+FCMP++ beta claims. Each keeps its own hedge up front: a point-in-time clean
+negative, not a proof of correctness.
 
 ## Run locally
 
@@ -108,31 +119,45 @@ scripts/prepublish-check.sh      # the safety gate (a fork should run it before 
 
 The `fcmp-stage` mode fetches the source for the **FCMP++ stage follow-up** — a
 delta-focused re-audit against the frozen `fcmp++-stage` tip `228b9b7f`, run as two
-independent model passes. It is in progress; its results are not yet part of this
-published record.
+independent blind model passes (Claude + Codex) over one factual packet, then
+reconciled. It is **complete**: both passes agree on the negative — no
+inflation/double-spend candidate — with the one external soundness item
+(`B-OXIDE-SOUND-CORE`) carried forward from beta, still open. See
+[`handbook-fcmp-stage/FINAL-STATUS.md`](handbook-fcmp-stage/FINAL-STATUS.md). The raw
+per-run evidence and the reconciliation tree are retained privately; that summary is
+the public record.
 
 **Non-Claude operators: start from [`PORTING.md`](PORTING.md), not `loop-prompt.txt`.**
-The `loop-prompt.txt` files are the *historical Claude Code operator prompts*; a
+Most `loop-prompt.txt` files are *historical Claude Code operator prompts*; a
 Codex/GPT fork that runs them will try to execute Claude-only mechanics (`/loop`,
-session cron, `Agent`/`model:"sonnet"`). `PORTING.md` restates the loop in
-runtime-neutral terms with a Claude→Codex substitution table.
+session cron, `Agent`/`model:"sonnet"`). The exception is
+`legacy-audit/gpt-5.5-retest/loop-prompt.txt`, already a **GPT-5.5 cleanroom** prompt
+(though it too assumes Claude Code's `/loop` scheduling). `PORTING.md` restates the
+loop in runtime-neutral terms with a Claude→Codex substitution table.
 
 ## Methodology, briefly
 
-The audit runs a disciplined loop: a `STATE.md` resume capsule (so any cycle can
-be dropped and resumed from disk), `PLAN.md` for cycle discipline, an
-**assumption-ledger** + **invariant-map** as the belief-state, an attack-angle
-backlog (`legacy-audit/ideas/attack-angles.md`, every entry status-tagged), and
-**one judged hypothesis per cycle**. Deriving the right invariants ("what must
-hold for no inflation, and where it is enforced") is the bulk of a consensus
-audit, and the invariant/kill-criterion ledger doubles as a coverage map of what
-is genuinely unexplored versus already-plowed.
+**The legacy RingCT and FCMP++ beta audits** run a disciplined loop: a `STATE.md`
+resume capsule (so any cycle can be dropped and resumed from disk), `PLAN.md` for
+cycle discipline, an **assumption-ledger** + **invariant-map** as the belief-state,
+an attack-angle backlog (`legacy-audit/ideas/attack-angles.md`, every entry
+status-tagged), and **one judged hypothesis per cycle**. Deriving the right
+invariants ("what must hold for no inflation, and where it is enforced") is the bulk
+of a consensus audit, and the invariant/kill-criterion ledger doubles as a coverage
+map of what is genuinely unexplored versus already-plowed.
 
 Role split (stated portably): a **strong judging model** over **cheaper read-only
 recon workers**, with per-claim model tags recording the runtime actually used.
 The original run was "Opus judge / Sonnet recon" — that is provenance, not the
 universal method; a Codex/GPT fork fills those roles with different models (see
 `PORTING.md`).
+
+The **FCMP++ stage follow-up** deliberately varied this method: two independent blind
+passes over one frozen factual packet, **batched cycles** (a related cluster per
+cycle, not one hypothesis), **judge-only in the blind Phase A** (recon workers only
+in Phase B — and the Codex pass ran judge-only throughout), then reconciliation of
+the two sealed runs. See
+[`handbook-fcmp-stage/FINAL-STATUS.md`](handbook-fcmp-stage/FINAL-STATUS.md).
 
 ## Review modes (continuation is optional)
 
